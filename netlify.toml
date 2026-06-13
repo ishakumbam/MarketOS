@@ -1,0 +1,68 @@
+[build]
+  publish = "."
+
+# ── Custom domain (uncomment once you have one) ───────────────
+# [[domain_aliases]]
+#   from = "your-domain.com"
+#   to   = "your-site.netlify.app"
+
+# ── 404 page ─────────────────────────────────────────────────
+[[redirects]]
+  from   = "/*"
+  to     = "/404.html"
+  status = 404
+
+# ── Clean URL aliases ─────────────────────────────────────────
+[[redirects]]
+  from = "/pricing"
+  to   = "/pricing.html"
+  status = 200
+
+[[redirects]]
+  from = "/product"
+  to   = "/product.html"
+  status = 200
+
+[[redirects]]
+  from = "/solutions"
+  to   = "/solutions.html"
+  status = 200
+
+[[redirects]]
+  from = "/customers"
+  to   = "/customers.html"
+  status = 200
+
+[[redirects]]
+  from = "/dashboard"
+  to   = "/dashboard.html"
+  status = 200
+
+[[redirects]]
+  from = "/app"
+  to   = "/app.html"
+  status = 200
+
+# ── Security + caching headers ────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+    Content-Type  = "image/svg+xml"

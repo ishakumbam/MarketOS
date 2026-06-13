@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="orb1" cx="25%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="80%" cy="70%" r="45%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb3" cx="55%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#c4b5fd"/>
+      <stop offset="50%"  stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <!-- Grid pattern -->
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#06070a"/>
+
+  <!-- Grid -->
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.7"/>
+
+  <!-- Orbs -->
+  <rect width="1200" height="630" fill="url(#orb1)"/>
+  <rect width="1200" height="630" fill="url(#orb2)"/>
+  <rect width="1200" height="630" fill="url(#orb3)"/>
+
+  <!-- Logo mark (star/sparkle) -->
+  <rect x="80" y="80" width="72" height="72" rx="18" fill="url(#logoGrad)" opacity="0.95"/>
+  <path d="M116 98 L121 113 L136 118 L121 123 L116 138 L111 123 L96 118 L111 113 Z"
+        fill="white" opacity="0.95"/>
+
+  <!-- Brand name -->
+  <text x="172" y="127" font-family="system-ui,-apple-system,sans-serif"
+        font-size="32" font-weight="700" fill="#f4f5f7" letter-spacing="-0.5">
+    MarketOS
+  </text>
+
+  <!-- Badge pill -->
+  <rect x="80" y="200" width="230" height="34" rx="17"
+        fill="rgba(139,92,246,0.12)" stroke="rgba(139,92,246,0.35)" stroke-width="1"/>
+  <circle cx="104" cy="217" r="5" fill="#22d3ee" opacity="0.9"/>
+  <text x="118" y="222" font-family="'Courier New',monospace"
+        font-size="12" font-weight="600" fill="#c4b5fd" letter-spacing="1.5">
+    THE AI MARKETING OS
+  </text>
+
+  <!-- Main headline line 1 -->
+  <text x="80" y="310" font-family="system-ui,-apple-system,sans-serif"
+        font-size="72" font-weight="800" fill="#f7f8fa" letter-spacing="-2">
+    The AI OS for
+  </text>
+
+  <!-- Main headline line 2 — gradient text via clip -->
+  <defs>
+    <linearGradient id="h2grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"  stop-color="#c4b5fd"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <text x="80" y="400" font-family="system-ui,-apple-system,sans-serif"
+        font-size="72" font-weight="800" fill="url(#h2grad)" letter-spacing="-2">
+    Modern Marketing
+  </text>
+
+  <!-- Subtext -->
+  <text x="80" y="465" font-family="system-ui,-apple-system,sans-serif"
+        font-size="24" font-weight="400" fill="#9aa0ac">
+    Plan · Create · Analyze · Automate — from one intelligent platform.
+  </text>
+
+  <!-- Stats row -->
+  <rect x="80" y="520" width="1040" height="70" rx="14"
+        fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+
+  <text x="155" y="548" font-family="'Courier New',monospace"
+        font-size="22" font-weight="700" fill="#c4b5fd" text-anchor="middle">4,000+</text>
+  <text x="155" y="568" font-family="system-ui,-apple-system,sans-serif"
+        font-size="12" fill="#9aa0ac" text-anchor="middle">teams onboard</text>
+
+  <line x1="290" y1="530" x2="290" y2="580" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <text x="420" y="548" font-family="'Courier New',monospace"
+        font-size="22" font-weight="700" fill="#22d3ee" text-anchor="middle">$2.4B</text>
+  <text x="420" y="568" font-family="system-ui,-apple-system,sans-serif"
+        font-size="12" fill="#9aa0ac" text-anchor="middle">revenue influenced</text>
+
+  <line x1="555" y1="530" x2="555" y2="580" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <text x="685" y="548" font-family="'Courier New',monospace"
+        font-size="22" font-weight="700" fill="#34d399" text-anchor="middle">120M+</text>
+  <text x="685" y="568" font-family="system-ui,-apple-system,sans-serif"
+        font-size="12" fill="#9aa0ac" text-anchor="middle">assets generated</text>
+
+  <line x1="820" y1="530" x2="820" y2="580" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <text x="950" y="548" font-family="'Courier New',monospace"
+        font-size="22" font-weight="700" fill="#c4b5fd" text-anchor="middle">4.9/5</text>
+  <text x="950" y="568" font-family="system-ui,-apple-system,sans-serif"
+        font-size="12" fill="#9aa0ac" text-anchor="middle">average rating</text>
+
+  <!-- Border frame -->
+  <rect x="1" y="1" width="1198" height="628" rx="0" fill="none"
+        stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
+</svg>

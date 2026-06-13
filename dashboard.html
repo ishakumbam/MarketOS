@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Dashboard — MarketOS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./enhance.css">
+  <script src="./waitlist.js"></script>
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="See MarketOS in action — real-time campaign metrics, AI insights, and unified analytics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spiffy-lily-f82514.netlify.app/dashboard.html">
+  <meta property="og:title" content="Live Dashboard — MarketOS">
+  <meta property="og:description" content="See MarketOS in action — real-time campaign metrics, AI insights, and unified analytics.">
+  <meta property="og:image" content="https://spiffy-lily-f82514.netlify.app/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Live Dashboard — MarketOS">
+  <meta name="twitter:description" content="See MarketOS in action — real-time campaign metrics, AI insights, and unified analytics.">
+  <meta name="twitter:image" content="https://spiffy-lily-f82514.netlify.app/og-image.svg">
+  <link rel="canonical" href="https://spiffy-lily-f82514.netlify.app/dashboard.html">
+  <script src="./mobile-nav.js" defer></script>
+  <script src="./calendly.js" defer></script>
+  <script defer data-domain="spiffy-lily-f82514.netlify.app" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#06070a;}
+  body{font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;}
+  ::selection{background:rgba(139,92,246,0.35);color:#fff;}
+  .scrollz::-webkit-scrollbar{width:10px;}
+  .scrollz::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:8px;border:2px solid transparent;background-clip:padding-box;}
+  @keyframes riseT{from{transform:translateY(16px);}to{transform:translateY(0);}}
+  @keyframes drawLine{from{stroke-dashoffset:var(--len);}to{stroke-dashoffset:0;}}
+  @keyframes fadeArea{from{opacity:0;}to{opacity:1;}}
+  @keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,-30px) scale(1.15);}}
+  @keyframes orbDrift2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-34px,26px) scale(1.1);}}
+  @keyframes glowPulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+  @keyframes growBar{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+</style>
+</helmet>
+<div ref="{{ onRoot }}" class="scrollz" style="position:relative;min-height:100vh;background:#06070a;color:#f4f5f7;font-family:'Geist',sans-serif;overflow-x:hidden;">
+
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+    <div style="position:absolute;top:-200px;left:8%;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.2),transparent 62%);filter:blur(44px);animation:orbDrift 18s ease-in-out infinite;"></div>
+    <div style="position:absolute;top:30%;right:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,0.13),transparent 62%);filter:blur(46px);animation:orbDrift2 23s ease-in-out infinite;"></div>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:13px 24px;background:rgba(6,7,10,0.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,0.06);">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#a855f7,#22d3ee);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(139,92,246,0.5);">{{ icons.logo }}</div>
+      <span style="font-size:15px;font-weight:700;letter-spacing:-0.02em;">MarketOS</span>
+      <span style="color:#3f3f46;">/</span>
+      <span style="font-size:13.5px;color:#9aa0ac;">Dashboard</span>
+    </div>
+    <div style="flex:1;"></div>
+    <div style="display:flex;align-items:center;gap:8px;width:240px;padding:0 12px;height:34px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+      <span style="color:#6b7079;">{{ icons.search }}</span><span style="flex:1;font-size:12.5px;color:#6b7079;">Search or ask…</span><span style="font-size:10px;font-family:'Geist Mono',monospace;color:#6b7079;padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,0.1);">⌘K</span>
+    </div>
+    <a href="index.html" style="font-size:13px;color:#9aa0ac;text-decoration:none;" style-hover="color:#fff;">← Back to site</a>
+    <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f0518b,#a855f7);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">AM</div>
+  </header>
+
+  <main class="scrollz" style="position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:26px 24px 70px;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:22px;animation:riseT .8s cubic-bezier(.16,1,.3,1) both;">
+      <div>
+        <h1 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-0.03em;color:#f7f8fa;">Good morning, Alex</h1>
+        <p style="margin:6px 0 0;font-size:13.5px;color:#9aa0ac;">Friday, June 13 · marketing is up <span style="color:#34d399;font-weight:600;">18.9%</span> this week.</p>
+      </div>
+      <a href="app.html" style="display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#a855f7,#7c5cff);box-shadow:0 6px 24px rgba(139,92,246,0.42);" style-hover="filter:brightness(1.1);transform:translateY(-1px);">{{ icons.sparkles }}Ask Copilot</a>
+    </div>
+
+    <div data-reveal="kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px;transition:transform .9s cubic-bezier(.16,1,.3,1);{{ rv.kpis }}">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="position:relative;overflow:hidden;padding:17px 17px 15px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.015));border:1px solid rgba(255,255,255,0.08);transition:transform .35s,border-color .35s,box-shadow .35s;" style-hover="transform:translateY(-4px);border-color:{{ k.border }};box-shadow:0 18px 40px rgba(0,0,0,0.4),0 0 26px {{ k.glow }};">
+          <div style="position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,{{ k.glow }},transparent 70%);"></div>
+          <div style="position:relative;display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+            <span style="width:28px;height:28px;border-radius:8px;background:{{ k.iconBg }};color:{{ k.accent }};display:flex;align-items:center;justify-content:center;">{{ k.icon }}</span>
+            <span style="font-size:12px;color:#9aa0ac;font-weight:500;">{{ k.label }}</span>
+          </div>
+          <div style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="font-size:25px;font-weight:700;font-family:'Geist Mono',monospace;letter-spacing:-0.03em;color:#f7f8fa;line-height:1;">{{ k.value }}</div>
+              <div style="display:inline-flex;align-items:center;gap:3px;margin-top:9px;font-size:11.5px;font-weight:600;color:{{ k.deltaColor }};">{{ k.deltaIcon }}{{ k.delta }}</div>
+            </div>
+            <svg width="72" height="30" viewBox="0 0 96 30" preserveAspectRatio="none" style="overflow:visible;flex:0 0 auto;"><polyline points="{{ k.spark }}" fill="none" stroke="{{ k.accent }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 5px {{ k.glow }});"/></svg>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div data-reveal="mid" style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px;transition:transform .9s cubic-bezier(.16,1,.3,1);{{ rv.mid }}">
+      <div style="flex:1.7;min-width:360px;border-radius:18px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,0.055),rgba(255,255,255,0.012));border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(14px);">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;">
+          <div><div style="font-size:14px;font-weight:600;color:#e8e9ee;">Revenue Attributed</div><div style="font-size:11.5px;color:#6b7079;margin-top:2px;">Marketing-sourced · last 12 weeks</div></div>
+          <div style="text-align:right;"><div style="font-size:22px;font-weight:700;font-family:'Geist Mono',monospace;color:#f7f8fa;letter-spacing:-0.02em;">$1.28M</div><div style="font-size:11.5px;font-weight:600;color:#34d399;">▲ 18.9%</div></div>
+        </div>
+        <svg viewBox="0 0 640 220" width="100%" height="220" style="display:block;overflow:visible;">
+          <defs><linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a855f7"/><stop offset="55%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#34d399"/></linearGradient><linearGradient id="da" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(139,92,246,0.32)"/><stop offset="100%" stop-color="rgba(139,92,246,0)"/></linearGradient></defs>
+          <line x1="20" y1="55" x2="620" y2="55" stroke="rgba(255,255,255,0.05)"/><line x1="20" y1="110" x2="620" y2="110" stroke="rgba(255,255,255,0.05)"/><line x1="20" y1="165" x2="620" y2="165" stroke="rgba(255,255,255,0.05)"/>
+          <path d="{{ chart.area }}" fill="url(#da)" style="{{ chartAreaStyle }}"/>
+          <path d="{{ chart.line }}" fill="none" stroke="url(#dl)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="{{ chartLineStyle }}"/>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:280px;border-radius:18px;padding:18px;background:linear-gradient(160deg,rgba(139,92,246,0.1),rgba(255,255,255,0.012));border:1px solid rgba(139,92,246,0.2);backdrop-filter:blur(14px);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#a855f7,#22d3ee);display:flex;align-items:center;justify-content:center;color:#fff;">{{ icons.sparklesSm }}</span>
+          <span style="font-size:14px;font-weight:600;color:#e8e9ee;">AI Insights</span>
+          <span style="margin-left:auto;font-size:10px;font-family:'Geist Mono',monospace;color:#6ee7b7;display:flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#34d399;animation:glowPulse 1.8s infinite;"></span>LIVE</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ insights }}" as="ins" hint-placeholder-count="3">
+            <div style="padding:12px;border-radius:12px;background:{{ ins.bg }};border:1px solid {{ ins.border }};">
+              <div style="display:flex;gap:9px;"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:{{ ins.iconBg }};color:{{ ins.accent }};display:flex;align-items:center;justify-content:center;">{{ ins.icon }}</span><p style="margin:0;font-size:12.5px;line-height:1.45;color:#e3e5ea;">{{ ins.text }}</p></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal="bottom" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;transition:transform .9s cubic-bezier(.16,1,.3,1);{{ rv.bottom }}">
+      <div style="border-radius:18px;padding:18px;background:linear-gradient(160deg,rgba(255,255,255,0.05),rgba(255,255,255,0.012));border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:13.5px;font-weight:600;color:#e8e9ee;margin-bottom:2px;">Channel Performance</div>
+        <div style="font-size:11px;color:#6b7079;margin-bottom:18px;">Score by channel</div>
+        <div style="display:flex;align-items:flex-end;gap:12px;height:120px;padding-bottom:20px;">
+          <sc-for list="{{ channels }}" as="c" hint-placeholder-count="6">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;">
+              <span style="font-size:10.5px;font-weight:600;font-family:'Geist Mono',monospace;color:#9aa0ac;margin-bottom:5px;">{{ c.val }}</span>
+              <div style="width:100%;max-width:26px;height:{{ c.h }};border-radius:6px 6px 2px 2px;background:{{ c.fill }};box-shadow:0 0 12px {{ c.glow }};"></div>
+              <span style="position:absolute;bottom:-20px;font-size:10px;color:#6b7079;">{{ c.name }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-radius:18px;padding:18px;background:linear-gradient(160deg,rgba(255,255,255,0.05),rgba(255,255,255,0.012));border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:13.5px;font-weight:600;color:#e8e9ee;margin-bottom:2px;">Conversion Funnel</div>
+        <div style="font-size:11px;color:#6b7079;margin-bottom:16px;">Visitor → customer</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <sc-for list="{{ funnel }}" as="f" hint-placeholder-count="5">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px;"><span style="color:#9aa0ac;">{{ f.stage }}</span><span style="color:#e8e9ee;font-weight:600;font-family:'Geist Mono',monospace;">{{ f.value }}</span></div>
+              <div style="height:8px;border-radius:5px;background:rgba(255,255,255,0.04);overflow:hidden;"><div style="height:100%;width:{{ f.width }};border-radius:5px;background:linear-gradient(90deg,#a855f7,#22d3ee);"></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-radius:18px;padding:18px;background:linear-gradient(160deg,rgba(255,255,255,0.05),rgba(255,255,255,0.012));border:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><span style="width:24px;height:24px;border-radius:7px;background:rgba(139,92,246,0.14);color:#a855f7;display:flex;align-items:center;justify-content:center;">{{ icons.bot }}</span><span style="font-size:13.5px;font-weight:600;color:#e8e9ee;">Live Agents</span></div>
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <sc-for list="{{ agents }}" as="a" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:{{ a.bg }};color:{{ a.accent }};display:flex;align-items:center;justify-content:center;">{{ a.icon }}</span>
+              <div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:600;color:#e8e9ee;">{{ a.name }}</div><div style="font-size:10.5px;color:#9aa0ac;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ a.task }}</div></div>
+              <span style="width:7px;height:7px;border-radius:50%;background:{{ a.accent }};box-shadow:0 0 8px {{ a.accent }};animation:glowPulse 1.6s infinite;flex:0 0 auto;"></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { revealed:{}, chartDrawn:false };
+  _timers = [];
+  onRoot = (el)=>{ this._root = el; };
+
+  componentDidMount(){
+    const ids=['kpis','mid','bottom'];
+    this._timers.push(setTimeout(()=>this.setState({chartDrawn:true}), 2400));
+    if(this._root && 'IntersectionObserver' in window){
+      this._io=new IntersectionObserver((ents)=>{
+        const r={...this.state.revealed}; let ch=false;
+        ents.forEach(e=>{ if(e.isIntersecting){ const id=e.target.getAttribute('data-reveal'); if(id&&!r[id]){r[id]=true;ch=true;} this._io.unobserve(e.target);} });
+        if(ch) this.setState({revealed:r});
+      }, {threshold:0.05});
+      this._root.querySelectorAll('[data-reveal]').forEach(el=>this._io.observe(el));
+    }
+    this._timers.push(setTimeout(()=>{ const r={...this.state.revealed}; ids.forEach(id=>r[id]=true); this.setState({revealed:r}); }, 1500));
+  }
+  componentWillUnmount(){ this._timers.forEach(clearTimeout); if(this._io) this._io.disconnect(); }
+
+  I(svg){ return React.createElement('span',{style:{display:'inline-flex',lineHeight:0},dangerouslySetInnerHTML:{__html:svg}}); }
+  spark(arr,w,h){ const mn=Math.min(...arr),mx=Math.max(...arr),n=arr.length,d=(mx-mn)||1; return arr.map((v,i)=>`${((i/(n-1))*w).toFixed(1)},${(h-((v-mn)/d)*h).toFixed(1)}`).join(' '); }
+  smooth(pts){ if(pts.length<2) return ''; let d=`M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`; for(let i=0;i<pts.length-1;i++){ const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2; const c1x=p1.x+(p2.x-p0.x)/6,c1y=p1.y+(p2.y-p0.y)/6,c2x=p2.x-(p3.x-p1.x)/6,c2y=p2.y-(p3.y-p1.y)/6; d+=` C ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`; } return d; }
+
+  buildData(){
+    if(this._data) return this._data;
+    const svg=(p,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+    const I=(p,s)=>this.I(svg(p,s));
+    const P={
+      logo:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.3 6.4 6.4 2.3-6.4 2.3-2.3 6.4-2.3-6.4-6.4-2.3 6.4-2.3z"/></svg>',
+      search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>',
+      sparkles:'<path d="M12 2.6l2.2 6.2L20.4 11l-6.2 2.2L12 19.4l-2.2-6.2L3.6 11l6.2-2.2z"/>',
+      caretUp:'<path d="m5 14 7-7 7 7"/>',
+      dollar:'<path d="M12 2.5v19M16.5 6.5C16.5 4.6 14.4 3.5 12 3.5S7.5 4.7 7.5 6.8 9.6 9.5 12 10s4.5 1.4 4.5 3.5-2.1 3.2-4.5 3.2-4.5-1-4.5-3"/>',
+      trendingUp:'<path d="m3 16 5.5-5.5 3.5 3L21 6"/><path d="M16 6h5v5"/>',
+      users:'<circle cx="9" cy="8" r="3.3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.2a3.2 3.2 0 0 1 0 5.6M16.5 19.5a5.5 5.5 0 0 0-2.8-4.8"/>',
+      target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+      bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.5M8.5 4.5h7"/><circle cx="9" cy="13.5" r="1.1"/><circle cx="15" cy="13.5" r="1.1"/>',
+      zap:'<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11.5H12z"/>',
+      mail:'<rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="m4 7 8 5.5L20 7"/>',
+      search2:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>',
+    };
+    const caret=I(P.caretUp,12);
+    const kdef=[
+      {label:'Revenue Attributed',value:'$1.28M',delta:'+18.9%',arr:[.7,.82,.78,.95,1.02,1.1,1.18,1.28],hex:'#34d399',rgb:'52,211,153',icon:I(P.dollar,16)},
+      {label:'ROI',value:'5.2x',delta:'+0.4x',arr:[4.2,4.4,4.3,4.6,4.8,4.9,5,5.2],hex:'#a855f7',rgb:'139,92,246',icon:I(P.trendingUp,16)},
+      {label:'Leads Generated',value:'3,412',delta:'+8.1%',arr:[40,52,48,60,58,72,80,86],hex:'#22d3ee',rgb:'34,211,238',icon:I(P.users,16)},
+      {label:'Conversion Rate',value:'4.7%',delta:'+0.6pp',arr:[3.8,4,3.9,4.2,4.4,4.3,4.6,4.7],hex:'#34d399',rgb:'52,211,153',icon:I(P.target,16)},
+    ];
+    const kpis=kdef.map(k=>({ label:k.label,value:k.value,delta:k.delta,accent:k.hex,icon:k.icon,
+      iconBg:'rgba('+k.rgb+',0.14)',glow:'rgba('+k.rgb+',0.28)',border:'rgba('+k.rgb+',0.4)',
+      deltaColor:k.hex,deltaIcon:caret,spark:this.spark(k.arr,96,30) }));
+
+    const W=640,H=220,padX=20,yTop=18,yBot=192;
+    const rev=[62,78,71,95,88,112,108,128,121,142,150,168];
+    const mn=50,mx=176,n=rev.length;
+    const X=i=>padX+i*((W-padX*2)/(n-1)), Y=v=>yBot-((v-mn)/(mx-mn))*(yBot-yTop);
+    const pts=rev.map((v,i)=>({x:X(i),y:Y(v)}));
+    const line=this.smooth(pts);
+    const area=line+` L ${pts[n-1].x.toFixed(1)},${yBot} L ${pts[0].x.toFixed(1)},${yBot} Z`;
+    let len=0; for(let i=1;i<pts.length;i++) len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+    const chart={line,area,len:Math.round(len*1.16)};
+
+    const insights=[
+      {text:'LinkedIn CTR is up 14% — the new carousel creative is winning.',accent:'#34d399',bg:'rgba(52,211,153,0.07)',border:'rgba(52,211,153,0.2)',iconBg:'rgba(52,211,153,0.16)',icon:I(P.trendingUp,14)},
+      {text:'Instagram engagement dropped 8% — Reel cadence is below target.',accent:'#fbbf24',bg:'rgba(251,191,36,0.07)',border:'rgba(251,191,36,0.2)',iconBg:'rgba(251,191,36,0.16)',icon:I(P.zap,14)},
+      {text:'Shift $4K from Search to Campaign B for +0.8x projected ROI.',accent:'#a855f7',bg:'rgba(139,92,246,0.08)',border:'rgba(139,92,246,0.22)',iconBg:'rgba(139,92,246,0.18)',icon:I(P.sparkles,14)},
+    ];
+    const cfills=['#a855f7','#22d3ee','#34d399','#f0518b','#fbbf24','#5b8cff'];
+    const crgb=['139,92,246','34,211,238','52,211,153','240,81,139','251,191,36','91,140,255'];
+    const channels=[{name:'LinkedIn',v:88},{name:'Search',v:69},{name:'Meta',v:76},{name:'Email',v:57},{name:'Reels',v:74},{name:'YouTube',v:62}].map((c,i)=>({
+      name:c.name,val:c.v,h:c.v+'%',delay:(0.1+i*0.08).toFixed(2)+'s',fill:`linear-gradient(180deg,${cfills[i]},${cfills[i]}88)`,glow:`rgba(${crgb[i]},0.4)`}));
+    const funnel=[{stage:'Visitors',value:'248.6K',w:100},{stage:'Engaged',value:'86.4K',w:64},{stage:'Leads',value:'34.1K',w:42},{stage:'Qualified',value:'12.4K',w:24},{stage:'Customers',value:'3.1K',w:12}].map(f=>({stage:f.stage,value:f.value,width:f.w+'%'}));
+    const agents=[
+      {name:'Campaign Agent',task:'Optimizing Summer Launch',accent:'#a855f7',bg:'rgba(139,92,246,0.14)',icon:I(P.target,16)},
+      {name:'SEO Agent',task:'Drafting 4 articles',accent:'#22d3ee',bg:'rgba(34,211,238,0.14)',icon:I(P.search2,16)},
+      {name:'Email Agent',task:'A/B testing subject lines',accent:'#34d399',bg:'rgba(52,211,153,0.14)',icon:I(P.mail,16)},
+    ];
+    const icons={ logo:this.I(P.logo), search:I(P.search,16), sparkles:I(P.sparkles,15), sparklesSm:I(P.sparkles,13), bot:I(P.bot,15) };
+    this._data={ kpis, chart, insights, channels, funnel, agents, icons };
+    return this._data;
+  }
+
+  renderVals(){
+    const d=this.buildData();
+    const drawn=this.state.chartDrawn;
+    const chartLineStyle=drawn?'stroke-dasharray:none;filter:drop-shadow(0 2px 10px rgba(139,92,246,0.5));':'--len:'+d.chart.len+';stroke-dasharray:var(--len);animation:drawLine 1.9s cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 2px 10px rgba(139,92,246,0.5));';
+    const chartAreaStyle=drawn?'opacity:1;':'opacity:0;animation:fadeArea 1.1s ease 1.5s both;';
+    const R=this.state.revealed, rv={};
+    ['kpis','mid','bottom'].forEach(id=>{ rv[id]= R[id] ? 'transform:none;' : 'transform:translateY(28px);'; });
+    return { ...d, onRoot:this.onRoot, rv, chartLineStyle, chartAreaStyle };
+  }
+}
+</script>
+</body>
+</html>

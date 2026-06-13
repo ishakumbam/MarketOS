@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MarketOS App</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./enhance.css">
+  <script src="./waitlist.js"></script>
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Sign in to your MarketOS workspace.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spiffy-lily-f82514.netlify.app/app.html">
+  <meta property="og:title" content="MarketOS App">
+  <meta property="og:description" content="Sign in to your MarketOS workspace.">
+  <meta property="og:image" content="https://spiffy-lily-f82514.netlify.app/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MarketOS App">
+  <meta name="twitter:description" content="Sign in to your MarketOS workspace.">
+  <meta name="twitter:image" content="https://spiffy-lily-f82514.netlify.app/og-image.svg">
+  <link rel="canonical" href="https://spiffy-lily-f82514.netlify.app/app.html">
+  <script src="./mobile-nav.js" defer></script>
+  <script src="./calendly.js" defer></script>
+  <script defer data-domain="spiffy-lily-f82514.netlify.app" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;background:#08090d;}
+  body{font-family:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  :root{--accent1:#8b5cf6;--accent2:#5b8cff;--accent-solid:#7c6cff;--accent-rgb:139,92,246;}
+  ::selection{background:rgba(139,92,246,0.3);color:#fff;}
+  .scrollz::-webkit-scrollbar{width:10px;height:10px;}
+  .scrollz::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.09);border-radius:8px;border:2px solid transparent;background-clip:padding-box;}
+  .scrollz::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.16);background-clip:padding-box;}
+  .scrollz::-webkit-scrollbar-track{background:transparent;}
+  @keyframes fadeUp{from{transform:translateY(9px);}to{transform:translateY(0);}}
+  @keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+  @keyframes shimmer{0%{background-position:-400px 0;}100%{background-position:400px 0;}}
+  @keyframes spinz{to{transform:rotate(360deg);}}
+  .fadeup{animation:fadeUp .4s cubic-bezier(.2,.7,.3,1) both;}
+</style>
+</helmet>
+<div class="app" style="display:flex;height:100vh;width:100%;background:#08090d;color:#f4f5f7;overflow:hidden;font-family:'Geist',sans-serif;">
+
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+  <aside style="width:252px;flex:0 0 252px;height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#0a0b10,#090a0e);border-right:1px solid rgba(255,255,255,0.06);">
+    <div style="padding:18px 16px 12px;display:flex;align-items:center;gap:10px;">
+      <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(var(--accent-rgb),0.4);">{{ icons.logo }}</div>
+      <div style="display:flex;flex-direction:column;line-height:1.05;">
+        <span style="font-size:15px;font-weight:700;letter-spacing:-0.02em;">MarketOS</span>
+        <span style="font-size:9.5px;font-weight:600;letter-spacing:0.12em;color:#5f636e;font-family:'Geist Mono',monospace;text-transform:uppercase;">AI Marketing OS</span>
+      </div>
+    </div>
+
+    <button style="margin:6px 12px 4px;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.025);cursor:pointer;" style-hover="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.14);">
+      <div style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#1b1d27,#14151c);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;">A</div>
+      <div style="display:flex;flex-direction:column;line-height:1.15;text-align:left;flex:1;min-width:0;">
+        <span style="font-size:12.5px;font-weight:600;color:#e8e9ee;">Acme Growth</span>
+        <span style="font-size:10px;color:#5f636e;">Growth · 12 seats</span>
+      </div>
+      <span style="color:#5f636e;">{{ icons.chevronDown }}</span>
+    </button>
+
+    <nav class="scrollz" style="flex:1;overflow-y:auto;padding:8px 12px 12px;">
+      <sc-for list="{{ nav }}" as="group" hint-placeholder-count="3">
+        <div style="font-size:10px;letter-spacing:0.13em;color:#54585f;font-weight:600;font-family:'Geist Mono',monospace;text-transform:uppercase;padding:14px 11px 6px;">{{ group.label }}</div>
+        <sc-for list="{{ group.items }}" as="item" hint-placeholder-count="4">
+          <button onClick="{{ item.onClick }}" style="{{ item.style }}" style-hover="background:rgba(255,255,255,0.045);color:#e8e9ee;">
+            <sc-if value="{{ item.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:17px;border-radius:0 3px 3px 0;background:linear-gradient(var(--accent1),var(--accent2));"></span></sc-if>
+            <span style="display:inline-flex;color:{{ item.iconColor }};">{{ item.icon }}</span>
+            <span style="flex:1;text-align:left;">{{ item.name }}</span>
+            <sc-if value="{{ item.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size:8.5px;font-weight:700;letter-spacing:0.04em;padding:2px 5px;border-radius:5px;color:#fff;background:linear-gradient(135deg,var(--accent1),var(--accent2));">{{ item.badge }}</span></sc-if>
+          </button>
+        </sc-for>
+      </sc-for>
+    </nav>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding:10px 12px;">
+      <div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;cursor:pointer;" style-hover="background:rgba(255,255,255,0.04);">
+        <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f0518b,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">AM</div>
+        <div style="display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0;">
+          <span style="font-size:12.5px;font-weight:600;color:#e8e9ee;">Alex Morgan</span>
+          <span style="font-size:10.5px;color:#5f636e;">Marketing Manager</span>
+        </div>
+        <span style="color:#5f636e;">{{ icons.dots }}</span>
+      </div>
+    </div>
+  </aside>
+  </sc-if>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;height:100%;">
+    <header style="height:60px;flex:0 0 60px;display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(9,10,14,0.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;z-index:20;">
+      <div style="display:flex;flex-direction:column;line-height:1.2;min-width:0;max-width:340px;overflow:hidden;">
+        <span style="font-size:15.5px;font-weight:600;letter-spacing:-0.01em;color:#f4f5f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ activeTitle }}</span>
+        <span style="font-size:11.5px;color:#6b7079;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ activeDesc }}</span>
+      </div>
+      <div style="flex:1;"></div>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:8px;width:280px;padding:0 12px;height:36px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);cursor:text;" style-hover="border-color:rgba(255,255,255,0.13);">
+        <span style="color:#6b7079;">{{ icons.search }}</span>
+        <span style="flex:1;font-size:13px;color:#6b7079;">Search or ask anything…</span>
+        <span style="font-size:10.5px;font-family:'Geist Mono',monospace;color:#6b7079;padding:2px 6px;border-radius:5px;border:1px solid rgba(255,255,255,0.1);">⌘K</span>
+      </div>
+      </sc-if>
+      <a href="index.html" style="font-size:12.5px;font-weight:500;color:#9aa0ac;text-decoration:none;white-space:nowrap;" style-hover="color:#f4f5f7;">← Website</a>
+      <div style="display:flex;align-items:center;gap:4px;padding:3px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">
+        <sc-for list="{{ themes }}" as="t" hint-placeholder-count="3">
+          <button onClick="{{ t.onClick }}" title="{{ t.label }}" style="{{ t.style }}"><span style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,{{ t.c1 }},{{ t.c2 }});display:block;"></span></button>
+        </sc-for>
+      </div>
+      <button style="position:relative;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);cursor:pointer;color:#a0a3ad;" style-hover="background:rgba(255,255,255,0.06);color:#f4f5f7;">
+        {{ icons.bell }}
+        <span style="position:absolute;top:8px;right:9px;width:6px;height:6px;border-radius:50%;background:#fb6f6f;border:1.5px solid #0a0b10;"></span>
+      </button>
+      <button onClick="{{ onAskCopilot }}" style="display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:none;cursor:pointer;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 4px 16px rgba(var(--accent-rgb),0.35);" style-hover="filter:brightness(1.08);">
+        {{ icons.sparkle }}<span>Ask Copilot</span>
+      </button>
+    </header>
+
+    <main class="scrollz" style="flex:1;overflow-y:auto;position:relative;">
+      <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+        <div class="fadeup" style="padding:24px 26px 90px;max-width:1440px;margin:0 auto;">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:20px;">
+            <div>
+              <h1 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#f4f5f7;">Good morning, Alex</h1>
+              <p style="margin:5px 0 0;font-size:13.5px;color:#6b7079;">Friday, June 13 · Here's how marketing is performing this week.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="display:flex;align-items:center;padding:3px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">
+                <button onClick="{{ onLayoutOverview }}" style="{{ layoutBtnOverview }}">Overview</button>
+                <button onClick="{{ onLayoutFocus }}" style="{{ layoutBtnFocus }}">Focus</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px;">
+            <sc-for list="{{ quickActions }}" as="qa" hint-placeholder-count="4">
+              <button onClick="{{ qa.onClick }}" style="display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:11px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.015));cursor:pointer;font-family:'Geist',sans-serif;" style-hover="border-color:rgba(var(--accent-rgb),0.4);background:rgba(var(--accent-rgb),0.07);">
+                <span style="width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(var(--accent-rgb),0.14);color:var(--accent1);">{{ qa.icon }}</span>
+                <span style="font-size:13px;font-weight:600;color:#e8e9ee;">{{ qa.label }}</span>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:13px;margin-bottom:20px;">
+            <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="6">
+              <div style="padding:16px 16px 14px;border-radius:15px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.012));position:relative;overflow:hidden;" style-hover="border-color:rgba(255,255,255,0.13);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+                  <span style="font-size:11.5px;font-weight:500;color:#8c909a;letter-spacing:-0.01em;">{{ k.label }}</span>
+                  <span style="color:#4b4f57;">{{ icons.dots }}</span>
+                </div>
+                <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;">
+                  <div>
+                    <div style="font-size:27px;font-weight:600;letter-spacing:-0.03em;color:#f4f5f7;font-family:'Geist Mono',monospace;line-height:1;">{{ k.value }}</div>
+                    <div style="display:inline-flex;align-items:center;gap:3px;margin-top:9px;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:600;background:{{ k.deltaBg }};color:{{ k.deltaColor }};">{{ k.deltaIcon }}<span>{{ k.delta }}</span></div>
+                  </div>
+                  <svg width="74" height="30" viewBox="0 0 96 30" preserveAspectRatio="none" style="overflow:visible;flex:0 0 auto;">
+                    <polyline points="{{ k.sparkPts }}" fill="none" stroke="{{ k.sparkColor }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:grid;grid-template-columns:{{ gridCols }};gap:14px;grid-auto-rows:minmax(0,auto);">
+
+            <div style="padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg,rgba(255,255,255,0.038),rgba(255,255,255,0.01));{{ areas.traffic }}">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;">
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:#e8e9ee;">Traffic Trends</div>
+                  <div style="font-size:11.5px;color:#6b7079;margin-top:2px;">Last 12 weeks · all channels</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:21px;font-weight:600;font-family:'Geist Mono',monospace;color:#f4f5f7;letter-spacing:-0.02em;">248.6K</div>
+                  <div style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#34d399;">{{ icons.caretUp }}12.4%</div>
+                </div>
+              </div>
+              <svg width="100%" height="190" viewBox="0 0 640 190" preserveAspectRatio="none" style="display:block;margin-top:6px;">
+                <defs>
+                  <linearGradient id="trafGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent1)" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="var(--accent1)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="47" x2="640" y2="47" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                <line x1="0" y1="95" x2="640" y2="95" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                <line x1="0" y1="143" x2="640" y2="143" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                <path d="{{ traffic.area }}" fill="url(#trafGrad)"/>
+                <polyline points="{{ traffic.line }}" fill="none" stroke="var(--accent1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+
+            <div style="padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg,rgba(255,255,255,0.038),rgba(255,255,255,0.01));{{ areas.insights }}">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+                <span style="width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;">{{ icons.sparkleSm }}</span>
+                <span style="font-size:14px;font-weight:600;color:#e8e9ee;">AI Insights</span>
+                <span style="margin-left:auto;font-size:10px;font-family:'Geist Mono',monospace;color:#54585f;display:flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulseDot 2s infinite;"></span>LIVE</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <sc-for list="{{ insights }}" as="ins" hint-placeholder-count="3">
+                  <div style="padding:12px;border-radius:12px;background:{{ ins.bg }};border:1px solid {{ ins.border }};">
+                    <div style="display:flex;gap:9px;">
+                      <span style="flex:0 0 auto;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:{{ ins.iconBg }};color:{{ ins.color }};">{{ ins.icon }}</span>
+                      <div style="flex:1;min-width:0;">
+                        <p style="margin:0;font-size:12.5px;font-weight:550;line-height:1.4;color:#e3e5ea;">{{ ins.text }}</p>
+                        <p style="margin:4px 0 0;font-size:11px;line-height:1.4;color:#7a7e88;">{{ ins.detail }}</p>
+                      </div>
+                    </div>
+                    <button onClick="{{ ins.onClick }}" style="margin-top:9px;width:100%;padding:6px;border-radius:8px;border:1px solid {{ ins.border }};background:transparent;cursor:pointer;font-family:'Geist',sans-serif;font-size:11.5px;font-weight:600;color:{{ ins.color }};display:flex;align-items:center;justify-content:center;gap:5px;" style-hover="background:{{ ins.iconBg }};">{{ ins.action }}{{ icons.arrowRightSm }}</button>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg,rgba(255,255,255,0.038),rgba(255,255,255,0.01));{{ areas.campPerf }}">
+              <div style="font-size:14px;font-weight:600;color:#e8e9ee;margin-bottom:2px;">Campaign Performance</div>
+              <div style="font-size:11.5px;color:#6b7079;margin-bottom:18px;">Performance score by channel</div>
+              <div style="display:flex;align-items:flex-end;gap:14px;height:140px;padding-bottom:22px;position:relative;">
+                <sc-for list="{{ campPerf }}" as="c" hint-placeholder-count="6">
+                  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;">
+                    <span style="font-size:11px;font-weight:600;font-family:'Geist Mono',monospace;color:#9b9faa;margin-bottom:6px;">{{ c.val }}</span>
+                    <div style="width:100%;max-width:34px;height:{{ c.h }};border-radius:7px 7px 3px 3px;background:{{ c.fill }};"></div>
+                    <span style="position:absolute;bottom:-22px;font-size:10.5px;color:#6b7079;">{{ c.name }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg,rgba(255,255,255,0.038),rgba(255,255,255,0.01));{{ areas.funnel }}">
+              <div style="font-size:14px;font-weight:600;color:#e8e9ee;margin-bottom:2px;">Conversion Funnel</div>
+              <div style="font-size:11.5px;color:#6b7079;margin-bottom:16px;">Visitor → customer this month</div>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ funnel }}" as="f" hint-placeholder-count="5">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px;">
+                      <span style="color:#9b9faa;font-weight:500;">{{ f.stage }}</span>
+                      <span style="color:#e8e9ee;font-weight:600;font-family:'Geist Mono',monospace;">{{ f.value }} <span style="color:#6b7079;font-weight:400;">{{ f.rate }}</span></span>
+                    </div>
+                    <div style="height:9px;border-radius:5px;background:rgba(255,255,255,0.04);overflow:hidden;">
+                      <div style="height:100%;width:{{ f.width }};border-radius:5px;background:{{ f.fill }};"></div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg,rgba(255,255,255,0.038),rgba(255,255,255,0.01));{{ areas.revenue }}">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;">
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:#e8e9ee;">Revenue Attributed</div>
+                  <div style="font-size:11.5px;color:#6b7079;margin-top:2px;">Marketing-sourced, monthly</div>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#34d399;">{{ icons.caretUp }}18.9%</div>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:10px;height:120px;padding-bottom:22px;">
+                <sc-for list="{{ revenue }}" as="r" hint-placeholder-count="7">
+                  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;">
+                    <div style="width:100%;max-width:30px;height:{{ r.h }};border-radius:6px 6px 3px 3px;background:{{ r.fill }};"></div>
+                    <span style="position:absolute;bottom:-22px;font-size:10px;color:#6b7079;">{{ r.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg,rgba(255,255,255,0.038),rgba(255,255,255,0.01));{{ areas.activity }}">
+              <div style="font-size:14px;font-weight:600;color:#e8e9ee;margin-bottom:15px;">Activity Feed</div>
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <sc-for list="{{ activity }}" as="a" hint-placeholder-count="5">
+                  <div style="display:flex;gap:11px;padding:8px 6px;border-radius:9px;" style-hover="background:rgba(255,255,255,0.03);">
+                    <div style="flex:0 0 auto;position:relative;">
+                      <div style="width:30px;height:30px;border-radius:50%;background:{{ a.avBg }};display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#fff;">{{ a.av }}</div>
+                      <span style="position:absolute;bottom:-1px;right:-2px;width:15px;height:15px;border-radius:50%;background:{{ a.dotBg }};border:2px solid #0d0e13;display:flex;align-items:center;justify-content:center;color:#fff;">{{ a.icon }}</span>
+                    </div>
+                    <div style="flex:1;min-width:0;padding-top:1px;">
+                      <p style="margin:0;font-size:12.5px;line-height:1.4;color:#c4c7cf;"><span style="font-weight:600;color:#e8e9ee;">{{ a.who }}</span> {{ a.action }} <span style="font-weight:500;color:#d4d6dd;">{{ a.target }}</span></p>
+                      <span style="font-size:10.5px;color:#6b7079;font-family:'Geist Mono',monospace;">{{ a.time }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCopilot }}" hint-placeholder-val="{{ false }}">
+        <div style="height:100%;display:flex;flex-direction:column;min-height:0;">
+          <div style="display:flex;align-items:center;gap:11px;padding:13px 24px;border-bottom:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;flex:0 0 auto;">
+            <span style="width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;">{{ icons.sparkleSm }}</span>
+            <div style="display:flex;flex-direction:column;line-height:1.15;">
+              <span style="font-size:14px;font-weight:600;color:#f4f5f7;">Campaign Copilot</span>
+              <span style="font-size:11px;color:#6b7079;">{{ copilotStatus }}</span>
+            </div>
+            <div style="flex:1;"></div>
+            <div style="display:flex;align-items:center;padding:3px;border-radius:9px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">
+              <button onClick="{{ onCoSplit }}" style="{{ coSplitBtn }}">Split view</button>
+              <button onClick="{{ onCoThread }}" style="{{ coThreadBtn }}">Inline thread</button>
+            </div>
+            <sc-if value="{{ copilotDone }}" hint-placeholder-val="{{ false }}">
+              <button style="display:flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);cursor:pointer;font-family:'Geist',sans-serif;font-size:12px;font-weight:600;color:#a0a3ad;" style-hover="color:#f4f5f7;background:rgba(255,255,255,0.06);">{{ icons.history }}<span>v3</span></button>
+              <button onClick="{{ onSaveCampaign }}" style="display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:9px;border:none;cursor:pointer;font-family:'Geist',sans-serif;font-size:12.5px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 4px 14px rgba(var(--accent-rgb),0.32);" style-hover="filter:brightness(1.08);">{{ icons.save }}<span>Save to campaign</span></button>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{ copilotEmpty }}" hint-placeholder-val="{{ true }}">
+            <div class="scrollz" style="flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;">
+              <div style="width:100%;max-width:660px;">
+                <div style="text-align:center;margin-bottom:24px;">
+                  <div style="width:54px;height:54px;border-radius:16px;margin:0 auto 16px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 34px rgba(var(--accent-rgb),0.45);">{{ icons.sparkleLg }}</div>
+                  <h2 style="margin:0 0 8px;font-size:23px;font-weight:700;letter-spacing:-0.025em;color:#f4f5f7;">What should we launch today?</h2>
+                  <p style="margin:0;font-size:14px;color:#7a7e88;line-height:1.5;">Describe a goal and Copilot drafts the strategy, copy, creative, budget and forecast — ready to edit.</p>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:10px;padding:9px 11px;border-radius:14px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.035);">
+                  <textarea value="{{ inputValue }}" onChange="{{ onInputChange }}" onKeyDown="{{ onInputKey }}" placeholder="Describe your campaign goal…" rows="1" style="flex:1;resize:none;border:none;outline:none;background:transparent;color:#f4f5f7;font-family:'Geist',sans-serif;font-size:14px;line-height:1.5;max-height:120px;padding:7px 4px;"></textarea>
+                  <button onClick="{{ onSend }}" style="flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 12px rgba(var(--accent-rgb),0.35);" style-hover="filter:brightness(1.1);">{{ icons.send }}</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+                  <sc-for list="{{ suggestions }}" as="s" hint-placeholder-count="4">
+                    <button onClick="{{ s.onClick }}" style="display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);cursor:pointer;text-align:left;font-family:'Geist',sans-serif;" style-hover="border-color:rgba(var(--accent-rgb),0.4);background:rgba(var(--accent-rgb),0.06);">
+                      <span style="color:var(--accent1);display:inline-flex;">{{ s.icon }}</span>
+                      <span style="flex:1;font-size:13px;color:#d4d6dd;">{{ s.text }}</span>
+                      <span style="color:#54585f;display:inline-flex;">{{ icons.arrowRightSm }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ copilotActive }}" hint-placeholder-val="{{ false }}">
+
+            <sc-if value="{{ isSplit }}" hint-placeholder-val="{{ true }}">
+              <div style="flex:1;display:flex;min-height:0;{{ splitDir }}">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;border-right:1px solid rgba(255,255,255,0.06);max-width:{{ chatMax }};">
+                  <div class="scrollz" style="flex:1;overflow:auto;padding:22px 22px 8px;">
+                    <sc-for list="{{ messages }}" as="msg" hint-placeholder-count="2">
+                      <div style="{{ msg.wrap }}">
+                        <sc-if value="{{ msg.isAi }}" hint-placeholder-val="{{ true }}"><span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;">{{ icons.sparkleSm }}</span></sc-if>
+                        <div style="{{ msg.bubble }}">{{ msg.text }}</div>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ copilotThinking }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:11px;margin-bottom:14px;">
+                        <span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;">{{ icons.sparkleSm }}</span>
+                        <div style="display:flex;align-items:center;gap:9px;padding:12px 15px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);">
+                          <span style="font-size:13px;color:#9b9faa;">Copilot is drafting your campaign</span>
+                          <span style="display:inline-flex;gap:3px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent1);animation:blink 1.2s infinite;"></span><span style="width:5px;height:5px;border-radius:50%;background:var(--accent1);animation:blink 1.2s infinite .2s;"></span><span style="width:5px;height:5px;border-radius:50%;background:var(--accent1);animation:blink 1.2s infinite .4s;"></span></span>
+                        </div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ copilotDone }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:11px;margin-bottom:8px;">
+                        <span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(52,211,153,0.16);color:#34d399;display:flex;align-items:center;justify-content:center;">{{ icons.check }}</span>
+                        <div style="flex:1;padding:13px 15px;border-radius:13px;background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.18);">
+                          <div style="font-size:12.5px;font-weight:600;color:#34d399;">Campaign ready</div>
+                          <p style="margin:5px 0 0;font-size:12px;color:#8c909a;line-height:1.5;">8 assets generated. Review and edit each one in the canvas, then save it to Campaigns.</p>
+                        </div>
+                      </div>
+                    </sc-if>
+                  </div>
+                  <div style="flex:0 0 auto;padding:13px 16px;border-top:1px solid rgba(255,255,255,0.06);">
+                    <div style="display:flex;align-items:flex-end;gap:10px;padding:8px 10px;border-radius:13px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.035);">
+                      <textarea value="{{ inputValue }}" onChange="{{ onInputChange }}" onKeyDown="{{ onInputKey }}" placeholder="Ask a follow-up or refine…" rows="1" style="flex:1;resize:none;border:none;outline:none;background:transparent;color:#f4f5f7;font-family:'Geist',sans-serif;font-size:13.5px;line-height:1.5;max-height:100px;padding:6px 4px;"></textarea>
+                      <button onClick="{{ onSend }}" style="flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:none;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="filter:brightness(1.1);">{{ icons.send }}</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="flex:1.2;min-width:0;display:flex;flex-direction:column;min-height:0;">
+                  <sc-if value="{{ copilotThinking }}" hint-placeholder-val="{{ true }}">
+                    <div style="flex:1;padding:24px;display:flex;flex-direction:column;gap:14px;">
+                      <div style="height:18px;width:42%;border-radius:7px;background:linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.09),rgba(255,255,255,0.04));background-size:800px 100%;animation:shimmer 1.4s infinite;"></div>
+                      <div style="height:70px;border-radius:11px;background:linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.09),rgba(255,255,255,0.04));background-size:800px 100%;animation:shimmer 1.4s infinite;"></div>
+                      <div style="height:120px;border-radius:11px;background:linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.09),rgba(255,255,255,0.04));background-size:800px 100%;animation:shimmer 1.4s infinite;"></div>
+                      <div style="height:90px;border-radius:11px;background:linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.09),rgba(255,255,255,0.04));background-size:800px 100%;animation:shimmer 1.4s infinite;"></div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ copilotDone }}" hint-placeholder-val="{{ false }}">
+                    <div class="scrollz" style="flex:0 0 auto;display:flex;gap:4px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.06);overflow-x:auto;">
+                      <sc-for list="{{ assetTabs }}" as="t" hint-placeholder-count="8"><button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+                    </div>
+                    <div class="scrollz" style="flex:1;overflow:auto;padding:20px 22px 44px;">
+                      <div style="font-size:15px;font-weight:600;color:#f4f5f7;">{{ activeSection.label }}</div>
+                      <div style="font-size:12px;color:#6b7079;margin:3px 0 16px;">{{ activeSection.desc }}</div>
+                      <dc-import name="AssetBlocks" blocks="{{ activeSection.blocks }}" hint-size="100%,300px"></dc-import>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isThread }}" hint-placeholder-val="{{ false }}">
+              <div class="scrollz" style="flex:1;overflow:auto;display:flex;flex-direction:column;min-height:0;">
+                <div style="flex:1;width:100%;max-width:760px;margin:0 auto;padding:24px 22px 10px;">
+                  <sc-for list="{{ messages }}" as="msg" hint-placeholder-count="2">
+                    <div style="{{ msg.wrap }}">
+                      <sc-if value="{{ msg.isAi }}" hint-placeholder-val="{{ true }}"><span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;">{{ icons.sparkleSm }}</span></sc-if>
+                      <div style="{{ msg.bubble }}">{{ msg.text }}</div>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ copilotThinking }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:11px;margin-bottom:14px;">
+                      <span style="flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;">{{ icons.sparkleSm }}</span>
+                      <div style="display:flex;align-items:center;gap:9px;padding:12px 15px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);">
+                        <span style="font-size:13px;color:#9b9faa;">Copilot is drafting your campaign</span>
+                        <span style="display:inline-flex;gap:3px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent1);animation:blink 1.2s infinite;"></span><span style="width:5px;height:5px;border-radius:50%;background:var(--accent1);animation:blink 1.2s infinite .2s;"></span><span style="width:5px;height:5px;border-radius:50%;background:var(--accent1);animation:blink 1.2s infinite .4s;"></span></span>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ copilotDone }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;gap:16px;margin-top:2px;">
+                      <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="8">
+                        <div style="border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.008));">
+                          <div style="display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,0.06);">
+                            <span style="width:26px;height:26px;border-radius:8px;background:rgba(var(--accent-rgb),0.14);color:var(--accent1);display:flex;align-items:center;justify-content:center;">{{ sec.icon }}</span>
+                            <span style="font-size:14px;font-weight:600;color:#e8e9ee;">{{ sec.label }}</span>
+                            <span style="margin-left:auto;font-size:11px;color:#6b7079;">{{ sec.desc }}</span>
+                          </div>
+                          <div style="padding:16px;"><dc-import name="AssetBlocks" blocks="{{ sec.blocks }}" hint-size="100%,200px"></dc-import></div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+                <div style="position:sticky;bottom:0;background:linear-gradient(180deg,rgba(8,9,13,0),rgba(8,9,13,0.96) 35%);padding:12px 22px 16px;">
+                  <div style="max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:10px;padding:8px 10px;border-radius:13px;border:1px solid rgba(255,255,255,0.1);background:rgba(20,22,29,0.9);">
+                    <textarea value="{{ inputValue }}" onChange="{{ onInputChange }}" onKeyDown="{{ onInputKey }}" placeholder="Ask a follow-up or refine…" rows="1" style="flex:1;resize:none;border:none;outline:none;background:transparent;color:#f4f5f7;font-family:'Geist',sans-serif;font-size:13.5px;line-height:1.5;max-height:100px;padding:6px 4px;"></textarea>
+                    <button onClick="{{ onSend }}" style="flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:none;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="filter:brightness(1.1);">{{ icons.send }}</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCampaigns }}" hint-placeholder-val="{{ false }}">
+        <div style="height:100%;display:flex;flex-direction:column;min-height:0;">
+          <div style="display:flex;align-items:center;gap:12px;padding:18px 24px 14px;flex-wrap:wrap;flex:0 0 auto;">
+            <div>
+              <div style="font-size:19px;font-weight:700;color:#f4f5f7;letter-spacing:-0.02em;">Campaigns</div>
+              <div style="font-size:12px;color:#6b7079;margin-top:2px;">{{ campCount }} campaigns · {{ campActive }} active · drag cards between stages</div>
+            </div>
+            <div style="flex:1;"></div>
+            <div style="display:flex;align-items:center;padding:3px;border-radius:9px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">
+              <button onClick="{{ onViewBoard }}" style="{{ viewBoardBtn }}">{{ icons.columns }}<span>Board</span></button>
+              <button onClick="{{ onViewGrid }}" style="{{ viewGridBtn }}">{{ icons.grid }}<span>Grid</span></button>
+            </div>
+            <button onClick="{{ onAskCopilot }}" style="display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:none;cursor:pointer;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 4px 16px rgba(var(--accent-rgb),0.32);" style-hover="filter:brightness(1.08);">{{ icons.plus }}<span>New campaign</span></button>
+          </div>
+
+          <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ true }}">
+            <div class="scrollz" style="flex:1;overflow:auto;padding:4px 24px 24px;">
+              <div style="display:flex;gap:14px;height:100%;align-items:stretch;min-width:min-content;">
+                <sc-for list="{{ columns }}" as="col" hint-placeholder-count="4">
+                  <div onDragOver="{{ col.onDragOver }}" onDrop="{{ col.onDrop }}" style="{{ col.style }}">
+                    <div style="display:flex;align-items:center;gap:8px;padding:13px 14px 11px;flex:0 0 auto;">
+                      <span style="width:8px;height:8px;border-radius:50%;background:{{ col.color }};"></span>
+                      <span style="font-size:12.5px;font-weight:600;color:#e8e9ee;">{{ col.label }}</span>
+                      <span style="font-size:11px;color:#8c909a;font-family:'Geist Mono',monospace;background:rgba(255,255,255,0.05);padding:1px 7px;border-radius:6px;">{{ col.count }}</span>
+                    </div>
+                    <div class="scrollz" style="display:flex;flex-direction:column;gap:10px;padding:2px 10px 12px;overflow-y:auto;flex:1;">
+                      <sc-for list="{{ col.items }}" as="c" hint-placeholder-count="2">
+                        <div draggable="true" onDragStart="{{ c.onDragStart }}" onDragEnd="{{ c.onDragEnd }}" onClick="{{ c.onOpen }}" style="padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.015));cursor:grab;" style-hover="border-color:rgba(var(--accent-rgb),0.4);background:rgba(var(--accent-rgb),0.06);">
+                          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                            <span style="font-size:13px;font-weight:600;color:#e8e9ee;line-height:1.3;">{{ c.name }}</span>
+                            <div style="width:24px;height:24px;border-radius:50%;background:{{ c.ownerBg }};display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#fff;flex:0 0 auto;">{{ c.ownerAv }}</div>
+                          </div>
+                          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px;">
+                            <sc-for list="{{ c.channels }}" as="ch" hint-placeholder-count="2"><span style="font-size:10px;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,0.05);color:{{ ch.color }};font-weight:600;">{{ ch.label }}</span></sc-for>
+                          </div>
+                          <div style="height:5px;border-radius:3px;background:rgba(255,255,255,0.06);overflow:hidden;margin-bottom:9px;"><div style="height:100%;width:{{ c.progress }};background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:3px;"></div></div>
+                          <div style="display:flex;align-items:center;justify-content:space-between;">
+                            <span style="font-size:11px;color:#7a7e88;font-family:'Geist Mono',monospace;">{{ c.budget }}</span>
+                            <span style="font-size:11px;font-weight:600;color:{{ c.perfColor }};">{{ c.perf }}</span>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ false }}">
+            <div class="scrollz" style="flex:1;overflow:auto;padding:4px 24px 28px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(282px,1fr));gap:14px;">
+                <sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
+                  <div onClick="{{ c.onOpen }}" style="padding:16px;border-radius:15px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.012));cursor:pointer;" style-hover="border-color:rgba(var(--accent-rgb),0.4);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:{{ c.statusColor }};"><span style="width:7px;height:7px;border-radius:50%;background:{{ c.statusColor }};"></span>{{ c.statusLabel }}</span>
+                      <div style="width:26px;height:26px;border-radius:50%;background:{{ c.ownerBg }};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;">{{ c.ownerAv }}</div>
+                    </div>
+                    <div style="font-size:15px;font-weight:600;color:#f4f5f7;margin-bottom:10px;letter-spacing:-0.01em;">{{ c.name }}</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px;">
+                      <sc-for list="{{ c.channels }}" as="ch" hint-placeholder-count="2"><span style="font-size:10.5px;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,0.05);color:{{ ch.color }};font-weight:600;">{{ ch.label }}</span></sc-for>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#7a7e88;margin-bottom:6px;white-space:nowrap;"><span style="overflow:hidden;text-overflow:ellipsis;">{{ c.spentLabel }}</span><span>{{ c.budget }} budget</span></div>
+                    <div style="height:6px;border-radius:3px;background:rgba(255,255,255,0.06);overflow:hidden;margin-bottom:13px;"><div style="height:100%;width:{{ c.spentPct }};background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:3px;"></div></div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);padding-top:11px;">
+                      <span style="font-size:11px;color:#6b7079;">Performance</span>
+                      <span style="font-size:12.5px;font-weight:600;color:{{ c.perfColor }};">{{ c.perf }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+        <div class="fadeup" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;padding:40px;text-align:center;">
+          <div style="width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(var(--accent-rgb),0.16),rgba(var(--accent-rgb),0.04));border:1px solid rgba(var(--accent-rgb),0.25);color:var(--accent1);margin-bottom:20px;">{{ otherIcon }}</div>
+          <h2 style="margin:0 0 8px;font-size:21px;font-weight:700;letter-spacing:-0.02em;color:#f4f5f7;">{{ otherTitle }}</h2>
+          <p style="margin:0 0 22px;font-size:14px;color:#7a7e88;max-width:420px;line-height:1.55;">{{ otherDesc }}</p>
+          <div style="display:flex;gap:10px;">
+            <button onClick="{{ onGoDashboard }}" style="height:38px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#e8e9ee;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;cursor:pointer;" style-hover="background:rgba(255,255,255,0.07);">Back to Dashboard</button>
+            <button onClick="{{ onAskCopilot }}" style="display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(var(--accent-rgb),0.3);" style-hover="filter:brightness(1.08);">{{ icons.sparkle }}Ask Copilot</button>
+          </div>
+          <span style="margin-top:26px;font-size:11px;font-family:'Geist Mono',monospace;color:#54585f;letter-spacing:0.1em;text-transform:uppercase;">Live modules · Dashboard · AI Copilot · Campaigns</span>
+        </div>
+      </sc-if>
+    </main>
+
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <nav style="flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;padding:8px 4px 10px;background:rgba(9,10,14,0.92);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,0.07);">
+        <sc-for list="{{ mobileNav }}" as="m" hint-placeholder-count="5">
+          <button onClick="{{ m.onClick }}" style="{{ m.style }}">
+            <span style="display:inline-flex;">{{ m.icon }}</span>
+            <span style="font-size:9.5px;font-weight:600;">{{ m.name }}</span>
+          </button>
+        </sc-for>
+      </nav>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseDrawer }}" style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0.55);backdrop-filter:blur(3px);"></div>
+    <div class="scrollz" style="position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);z-index:91;background:#0c0d12;border-left:1px solid rgba(255,255,255,0.08);overflow-y:auto;box-shadow:-24px 0 70px rgba(0,0,0,0.55);">
+      <div style="padding:20px 22px;border-bottom:1px solid rgba(255,255,255,0.06);position:sticky;top:0;background:rgba(12,13,18,0.92);backdrop-filter:blur(14px);z-index:2;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+          <div>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:{{ drawer.statusColor }};margin-bottom:8px;"><span style="width:7px;height:7px;border-radius:50%;background:{{ drawer.statusColor }};"></span>{{ drawer.statusLabel }}</span>
+            <div style="font-size:19px;font-weight:700;color:#f4f5f7;letter-spacing:-0.02em;line-height:1.2;">{{ drawer.name }}</div>
+          </div>
+          <button onClick="{{ onCloseDrawer }}" style="flex:0 0 auto;width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#a0a3ad;cursor:pointer;display:flex;align-items:center;justify-content:center;" style-hover="color:#fff;background:rgba(255,255,255,0.07);">{{ icons.close }}</button>
+        </div>
+      </div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:22px;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <sc-for list="{{ drawer.kpis }}" as="k" hint-placeholder-count="3">
+            <div style="padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);">
+              <div style="font-size:11px;color:#8c909a;margin-bottom:7px;">{{ k.k }}</div>
+              <div style="font-size:18px;font-weight:600;font-family:'Geist Mono',monospace;color:#f4f5f7;letter-spacing:-0.02em;">{{ k.v }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div>
+          <div style="font-size:10.5px;font-family:'Geist Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;color:#6b7079;margin-bottom:8px;">Goal</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.6;color:#d4d6dd;">{{ drawer.goal }}</p>
+        </div>
+        <div>
+          <div style="font-size:10.5px;font-family:'Geist Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;color:#6b7079;margin-bottom:8px;">Audience</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.6;color:#d4d6dd;">{{ drawer.audience }}</p>
+        </div>
+        <div>
+          <div style="font-size:10.5px;font-family:'Geist Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;color:#6b7079;margin-bottom:8px;">Channels</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <sc-for list="{{ drawer.channels }}" as="ch" hint-placeholder-count="2"><span style="font-size:11.5px;padding:4px 10px;border-radius:7px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);color:{{ ch.color }};font-weight:600;">{{ ch.label }}</span></sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10.5px;font-family:'Geist Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;color:#6b7079;margin-bottom:10px;">Budget</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+            <span style="font-size:13px;color:#9b9faa;">{{ drawer.spentLabel }}</span>
+            <span style="font-size:16px;font-weight:600;font-family:'Geist Mono',monospace;color:#f4f5f7;">{{ drawer.budget }}</span>
+          </div>
+          <div style="height:8px;border-radius:5px;background:rgba(255,255,255,0.06);overflow:hidden;"><div style="height:100%;width:{{ drawer.spentPct }};background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:5px;"></div></div>
+        </div>
+        <div>
+          <div style="font-size:10.5px;font-family:'Geist Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;color:#6b7079;margin-bottom:10px;">Assets</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <sc-for list="{{ drawer.assets }}" as="as" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.02);">
+                <span style="width:7px;height:7px;border-radius:2px;background:var(--accent1);flex:0 0 auto;"></span>
+                <span style="font-size:12.5px;color:#d4d6dd;">{{ as }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10.5px;font-family:'Geist Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;color:#6b7079;margin-bottom:9px;display:flex;align-items:center;gap:7px;"><span style="display:inline-flex;color:var(--accent1);">{{ icons.sparkleSm }}</span>Copilot note</div>
+          <div style="padding:13px 15px;border-radius:12px;background:rgba(var(--accent-rgb),0.07);border:1px solid rgba(var(--accent-rgb),0.18);font-size:13px;line-height:1.55;color:#d4d6dd;">{{ drawer.notes }}</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:rgba(20,22,29,0.96);border:1px solid rgba(52,211,153,0.3);box-shadow:0 12px 40px rgba(0,0,0,0.5);backdrop-filter:blur(12px);">
+      <span style="width:22px;height:22px;border-radius:6px;background:rgba(52,211,153,0.18);color:#34d399;display:flex;align-items:center;justify-content:center;">{{ icons.check }}</span>
+      <span style="font-size:13px;font-weight:550;color:#e8e9ee;">{{ toast }}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;}}">
+class Component extends DCLogic {
+  state = { screen:'dashboard', dashLayout:'overview', theme:'nebula', vw: (typeof window!=='undefined'? window.innerWidth : 1280),
+    coPhase:'empty', coLayout:'split', coInput:'', coMessages:[], coAsset:'strategy', toast:null,
+    campView:'board', dragId:null, openCampaign:null, campaigns: this.makeCampaigns() };
+  _timers = [];
+
+  makeCampaigns(){
+    return [
+      { id:'c1', name:'Summer Feature Launch', status:'active', channels:['linkedin','email','meta'], budget:24000, spent:14200, perf:'+18% CTR', perfTone:'good', progress:62, owner:{av:'MC',bg:'#5b8cff,#22d3ee'},
+        goal:'Drive 1,200 free-trial signups for the summer feature release within 6 weeks.', audience:'Startup operators and engineering leads, 25\u201345, in North America and Western Europe.',
+        assets:['6 LinkedIn carousel ads','3-email announcement sequence','Landing page v2','Demo walkthrough video'], kpis:[{k:'Signups',v:'742'},{k:'CPL',v:'$19.40'},{k:'ROI',v:'3.8x'}],
+        notes:'Carousel creative is outperforming static 2:1. Recommend scaling LinkedIn budget +20% in week 3.' },
+      { id:'c4', name:'AI in Marketing Webinar', status:'active', channels:['linkedin','email'], budget:12000, spent:7400, perf:'+24% reg.', perfTone:'good', progress:55, owner:{av:'MC',bg:'#5b8cff,#22d3ee'},
+        goal:'Register 800 marketers for the live webinar and nurture into product trials.', audience:'Marketing managers and growth leads at B2B SaaS companies.',
+        assets:['Registration landing page','4 promo emails','Speaker social cards'], kpis:[{k:'Registered',v:'511'},{k:'Cost/reg',v:'$14.50'},{k:'Show rate',v:'\u2014'}],
+        notes:'Email is the top channel by far. Add a reminder send 1 hour before going live.' },
+      { id:'c5', name:'Always-On Retargeting', status:'active', channels:['meta','search'], budget:18000, spent:11200, perf:'\u22129% CPA', perfTone:'good', progress:70, owner:{av:'DE',bg:'#8b5cf6,#5b8cff'},
+        goal:'Recover abandoned trials and convert warm traffic at a CPA below $40.', audience:'Visitors who viewed pricing or started a trial in the last 30 days.',
+        assets:['Dynamic product ads','3 search RSAs','Exit-intent offer'], kpis:[{k:'Conversions',v:'318'},{k:'CPA',v:'$36.80'},{k:'ROAS',v:'4.6x'}],
+        notes:'CPA trending down as the audience matures. Refresh creative before fatigue sets in (~14 days).' },
+      { id:'c2', name:'Product Hunt Launch Week', status:'testing', channels:['x','linkedin','email'], budget:9000, spent:3100, perf:'+12% CTR', perfTone:'good', progress:28, owner:{av:'DP',bg:'#f0518b,#8b5cf6'},
+        goal:'Reach #1 Product of the Day and capture 2,000 newsletter subscribers.', audience:'Founders, makers and early adopters active on X and Product Hunt.',
+        assets:['Launch thread','Hunter outreach list','12 reply templates','Gallery assets'], kpis:[{k:'Upvotes',v:'\u2014'},{k:'Subscribers',v:'310'},{k:'Comments',v:'\u2014'}],
+        notes:'A/B testing two launch headlines this week. Variant B (outcome-led) leading by 12%.' },
+      { id:'c8', name:'Newsletter Growth Sprint', status:'testing', channels:['email','search'], budget:6000, spent:2200, perf:'+6% open', perfTone:'good', progress:34, owner:{av:'DE',bg:'#8b5cf6,#5b8cff'},
+        goal:'Grow the weekly newsletter from 18k to 30k engaged subscribers.', audience:'Marketers searching for productivity and growth content.',
+        assets:['Lead-magnet ebook','Search landing pages','Welcome flow'], kpis:[{k:'New subs',v:'1,840'},{k:'Open rate',v:'46%'},{k:'CPL',v:'$2.10'}],
+        notes:'The ebook lead magnet converts at 41%. Test a quiz format next sprint.' },
+      { id:'c3', name:'Q3 Brand Refresh', status:'planning', channels:['instagram','youtube'], budget:36000, spent:0, perf:'\u2014', perfTone:'neutral', progress:8, owner:{av:'AR',bg:'#fbbf24,#f0518b'},
+        goal:'Reposition the brand around \u201ccalm productivity\u201d and lift aided awareness 15%.', audience:'Broad reach across knowledge workers and team leads, 25\u201350.',
+        assets:['Brand film (in script)','Visual identity refresh','Channel templates'], kpis:[{k:'Reach',v:'\u2014'},{k:'Awareness',v:'\u2014'},{k:'Sentiment',v:'\u2014'}],
+        notes:'Awaiting final creative direction sign-off from leadership before booking media.' },
+      { id:'c6', name:'Holiday Teaser', status:'planning', channels:['instagram','meta','youtube'], budget:28000, spent:0, perf:'\u2014', perfTone:'neutral', progress:4, owner:{av:'AR',bg:'#fbbf24,#f0518b'},
+        goal:'Build a waitlist of 5,000 for the year-end pricing promotion.', audience:'Returning visitors and lookalikes of high-value trial users.',
+        assets:['Teaser video (concept)','Waitlist landing page','Countdown emails'], kpis:[{k:'Waitlist',v:'\u2014'},{k:'CPL',v:'\u2014'},{k:'Reach',v:'\u2014'}],
+        notes:'Kickoff scheduled for next sprint. Coordinate creative with the brand refresh team.' },
+      { id:'c7', name:'Series A Announcement', status:'completed', channels:['linkedin','x','email'], budget:15000, spent:14800, perf:'+31% reach', perfTone:'good', progress:100, owner:{av:'AM',bg:'#f0518b,#8b5cf6'},
+        goal:'Maximize reach and credibility for the $20M Series A announcement.', audience:'Press, investors, customers and the broader startup community.',
+        assets:['Founder LinkedIn post','Press release','Customer email','Investor X thread'], kpis:[{k:'Impressions',v:'1.4M'},{k:'Signups',v:'2,910'},{k:'Press hits',v:'18'}],
+        notes:'Best-performing announcement to date. Repurpose the founder post into an ad next quarter.' },
+    ];
+  }
+  moveCampaign(id, status){
+    this.setState(s=>({ campaigns: s.campaigns.map(c=> c.id===id ? {...c, status} : c) }));
+  }
+
+  componentDidMount(){
+    this._onResize = () => { const w = window.innerWidth; if (Math.abs(w - this.state.vw) > 2) this.setState({ vw: w }); };
+    window.addEventListener('resize', this._onResize);
+    this.applyTheme(this.state.theme);
+  }
+  componentWillUnmount(){ window.removeEventListener('resize', this._onResize); this._timers.forEach(clearTimeout); }
+
+  generate(prompt){
+    const text = (prompt != null ? prompt : this.state.coInput).trim();
+    if (!text) return;
+    this._timers.forEach(clearTimeout); this._timers = [];
+    this.setState({ coPhase:'thinking', coInput:'', coMessages:[{ role:'user', text }] });
+    this._timers.push(setTimeout(()=>{
+      this.setState({ coPhase:'done', coAsset:'strategy', coMessages:[
+        { role:'user', text },
+        { role:'ai', text:'Done \u2014 here\u2019s a complete go-to-market campaign. I\u2019ve drafted the strategy, three audience personas, channel ad copy, a landing page, launch-week social, a four-email nurture sequence, a budget split and a KPI forecast. Everything below is editable.' },
+      ] });
+    }, 1500));
+  }
+  showToast(msg){
+    this.setState({ toast: msg });
+    this._timers.push(setTimeout(()=> this.setState({ toast:null }), 2800));
+  }
+
+  applyTheme(t){
+    const map = {
+      nebula:['#8b5cf6','#5b8cff','#7c6cff','139,92,246'],
+      flux:['#3b82f6','#22d3ee','#2f8fff','59,130,246'],
+      ember:['#a855f7','#f0518b','#c44fae','168,85,247'],
+    };
+    const a = map[t] || map.nebula;
+    if (typeof document === 'undefined') return;
+    const r = document.documentElement.style;
+    r.setProperty('--accent1', a[0]); r.setProperty('--accent2', a[1]);
+    r.setProperty('--accent-solid', a[2]); r.setProperty('--accent-rgb', a[3]);
+  }
+
+  I(svg){ return React.createElement('span',{style:{display:'inline-flex',lineHeight:0},dangerouslySetInnerHTML:{__html:svg}}); }
+
+  spark(arr,w,h){
+    const min=Math.min(...arr), max=Math.max(...arr), n=arr.length, d=(max-min)||1;
+    return arr.map((v,i)=>`${((i/(n-1))*w).toFixed(1)},${(h-((v-min)/d)*h).toFixed(1)}`).join(' ');
+  }
+  area(arr,W,H,pad){
+    const min=Math.min(...arr), max=Math.max(...arr), n=arr.length, d=(max-min)||1, iw=W-pad*2, ih=H-pad*2;
+    const X=i=> pad + (i/(n-1))*iw, Y=v=> pad + (1-(v-min)/d)*ih;
+    const pts = arr.map((v,i)=>[X(i),Y(v)]);
+    const line = pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    const areaP = `M ${pts[0][0].toFixed(1)},${(H-pad).toFixed(1)} ` + pts.map(p=>`L ${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ') + ` L ${pts[n-1][0].toFixed(1)},${(H-pad).toFixed(1)} Z`;
+    return { line, area: areaP };
+  }
+
+  buildData(){
+    if (this._data) return this._data;
+    const svg=(p,s=19)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+    const I=(p,s)=>this.I(svg(p,s));
+    const P = {
+      logo:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.3 6.4 6.4 2.3-6.4 2.3-2.3 6.4-2.3-6.4-6.4-2.3 6.4-2.3z"/></svg>',
+      dashboard:'<rect x="3" y="3" width="7.5" height="8" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.6"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.6"/><rect x="3" y="14" width="7.5" height="7" rx="1.6"/>',
+      copilot:'<path d="M12 2.6l2.2 6.2L20.4 11l-6.2 2.2L12 19.4l-2.2-6.2L3.6 11l6.2-2.2z"/>',
+      campaigns:'<path d="M3.5 11v2a1 1 0 0 0 1 1h2l8.5 4V6L6.5 10h-2a1 1 0 0 0-1 1z"/><path d="M15 7.5a3.5 3.5 0 0 1 0 9"/>',
+      calendar:'<rect x="3" y="4.5" width="18" height="16" rx="2.2"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/>',
+      analytics:'<path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="M8 15l3.5-4 3 2.5L20 7"/>',
+      social:'<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
+      seo:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>',
+      email:'<rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="m4 7 8 5.5L20 7"/>',
+      brain:'<path d="M12 5a3 3 0 0 0-5.7 1.2A3 3 0 0 0 5 11.4 3 3 0 0 0 7.4 16 2.6 2.6 0 0 0 12 18zM12 5a3 3 0 0 1 5.7 1.2A3 3 0 0 1 19 11.4 3 3 0 0 1 16.6 16 2.6 2.6 0 0 1 12 18z"/>',
+      agents:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.5M8.5 4.5h7"/><circle cx="9" cy="13.5" r="1.1"/><circle cx="15" cy="13.5" r="1.1"/>',
+      reports:'<path d="M7 3h8l4 4v14H7z"/><path d="M14 3v4h4M10.5 13h6M10.5 16.5h6"/>',
+      team:'<circle cx="9" cy="8" r="3.3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.2a3.2 3.2 0 0 1 0 5.6M16.5 19.5a5.5 5.5 0 0 0-2.8-4.8"/>',
+      settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2.6v2.5M12 18.9v2.5M21.4 12h-2.5M5.1 12H2.6M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8M18.6 18.6l-1.8-1.8M7.2 7.2 5.4 5.4"/>',
+      search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>',
+      bell:'<path d="M6 9a6 6 0 0 1 12 0c0 4.5 1.7 5.7 1.7 5.7H4.3S6 13.5 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/>',
+      dots:'<circle cx="5.5" cy="12" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="18.5" cy="12" r="1.25"/>',
+      chevronDown:'<path d="m6 9 6 6 6-6"/>',
+      sparkle:'<path d="M12 2.6l2.2 6.2L20.4 11l-6.2 2.2L12 19.4l-2.2-6.2L3.6 11l6.2-2.2z"/>',
+      caretUp:'<path d="m5 14 7-7 7 7"/>',
+      caretDown:'<path d="m5 10 7 7 7-7"/>',
+      arrowRight:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+      check:'<path d="m4 12.5 5 5 11-11"/>',
+      zap:'<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11.5H12z"/>',
+      trendUp:'<path d="m3 16 5.5-5.5 3.5 3L21 6"/><path d="M16 6h5v5"/>',
+      trendDown:'<path d="m3 8 5.5 5.5 3.5-3L21 18"/><path d="M16 18h5v-5"/>',
+      target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+      doc:'<path d="M7 3h8l4 4v14H7z"/><path d="M14 3v4h4M10.5 13h6M10.5 16.5h4"/>',
+      comment:'<path d="M4 5h16v11H9l-5 4z"/>',
+      send:'<path d="m22 3-9 9"/><path d="M22 3 15.5 21l-3.8-7.7L4 9.5z"/>',
+      history:'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5h4.5"/><path d="M12 8v4.2l3 1.8"/>',
+      save:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 4v5h6V4M8 20v-6h8v6"/>',
+      plus:'<path d="M12 5v14M5 12h14"/>',
+      columns:'<rect x="3" y="4" width="5" height="16" rx="1.6"/><rect x="9.5" y="4" width="5" height="16" rx="1.6"/><rect x="16" y="4" width="5" height="16" rx="1.6"/>',
+      grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/>',
+      close:'<path d="m6 6 12 12M18 6 6 18"/>',
+    };
+    const grad = 'linear-gradient(180deg,var(--accent1),var(--accent2))';
+
+    // ---------- NAV ----------
+    const nav = [
+      { label:'Workspace', items:[
+        { id:'dashboard', name:'Dashboard', icon:I(P.dashboard) },
+        { id:'copilot', name:'AI Copilot', icon:I(P.copilot), badge:'AI' },
+        { id:'campaigns', name:'Campaigns', icon:I(P.campaigns) },
+        { id:'calendar', name:'Content Calendar', icon:I(P.calendar) },
+        { id:'analytics', name:'Analytics Hub', icon:I(P.analytics) },
+      ]},
+      { label:'Create', items:[
+        { id:'social', name:'Social Media', icon:I(P.social) },
+        { id:'seo', name:'SEO Workspace', icon:I(P.seo) },
+        { id:'email', name:'Email Marketing', icon:I(P.email) },
+      ]},
+      { label:'Intelligence', items:[
+        { id:'brain', name:'Brand Brain', icon:I(P.brain), badge:'AI' },
+        { id:'agents', name:'AI Agents', icon:I(P.agents), badge:'AI' },
+        { id:'reports', name:'Reports', icon:I(P.reports) },
+      ]},
+      { label:'Organization', items:[
+        { id:'team', name:'Team', icon:I(P.team) },
+        { id:'settings', name:'Settings', icon:I(P.settings) },
+      ]},
+    ];
+
+    // ---------- KPIs ----------
+    const kpiRaw = [
+      { label:'Website Traffic', value:'248.6K', delta:'+12.4%', good:true, dir:'up', arr:[120,128,124,140,150,158,172,180] },
+      { label:'Leads Generated', value:'3,412', delta:'+8.1%', good:true, dir:'up', arr:[40,52,48,60,58,72,80,86] },
+      { label:'Conversion Rate', value:'4.7%', delta:'+0.6pp', good:true, dir:'up', arr:[3.8,4.0,3.9,4.2,4.4,4.3,4.6,4.7] },
+      { label:'Ad Spend', value:'$42.8K', delta:'−3.2%', good:true, dir:'down', arr:[52,50,49,47,46,45,44,42.8] },
+      { label:'ROI', value:'5.2x', delta:'+0.4x', good:true, dir:'up', arr:[4.2,4.4,4.3,4.6,4.8,4.9,5.0,5.2] },
+      { label:'Revenue Attributed', value:'$1.28M', delta:'+18.9%', good:true, dir:'up', arr:[0.7,0.82,0.78,0.95,1.02,1.1,1.18,1.28] },
+    ];
+    const kpis = kpiRaw.map(k=>({
+      label:k.label, value:k.value, delta:k.delta,
+      sparkPts:this.spark(k.arr,96,30),
+      sparkColor:k.good?'#34d399':'#fb6f6f',
+      deltaBg:k.good?'rgba(52,211,153,0.12)':'rgba(251,111,111,0.12)',
+      deltaColor:k.good?'#34d399':'#fb6f6f',
+      deltaIcon:I(k.dir==='up'?P.caretUp:P.caretDown,12),
+    }));
+
+    // ---------- Traffic ----------
+    const traffic = this.area([128,142,135,158,150,172,165,188,182,205,222,249],640,190,8);
+
+    // ---------- Campaign performance ----------
+    const cfills = ['#5b8cff','#8b5cf6','#34d399','#f0518b','#fbbf24','#22d3ee'];
+    const campPerf = [
+      {name:'LinkedIn',val:88},{name:'Webinar',val:64},{name:'Retarget',val:92},
+      {name:'Email',val:57},{name:'Reels',val:74},{name:'Search',val:69},
+    ].map((c,i)=>({ name:c.name, val:c.val, h:c.val+'%', fill:`linear-gradient(180deg,${cfills[i]},${cfills[i]}99)` }));
+
+    // ---------- Funnel ----------
+    const funnel = [
+      {stage:'Visitors',value:'248.6K',rate:'100%',w:100},
+      {stage:'Engaged',value:'86.4K',rate:'34.8%',w:66},
+      {stage:'Leads',value:'34.1K',rate:'13.7%',w:42},
+      {stage:'Qualified',value:'12.4K',rate:'5.0%',w:24},
+      {stage:'Customers',value:'3.1K',rate:'1.3%',w:12},
+    ].map(f=>({ stage:f.stage, value:f.value, rate:'· '+f.rate, width:f.w+'%', fill:grad }));
+
+    // ---------- Revenue ----------
+    const rraw=[62,78,71,95,88,112,128], rmax=Math.max(...rraw), rlab=['Dec','Jan','Feb','Mar','Apr','May','Jun'];
+    const revenue = rraw.map((v,i)=>({ label:rlab[i], h:Math.round(v/rmax*100)+'%', fill: i===rraw.length-1?grad:'linear-gradient(180deg,rgba(255,255,255,0.22),rgba(255,255,255,0.08))' }));
+
+    // ---------- Insights ----------
+    const insights = [
+      { tone:'pos', text:'LinkedIn campaign CTR increased 14% this week.', detail:'Driven by the new carousel creative on Summer Launch.', action:'View campaign', color:'#34d399', bg:'rgba(52,211,153,0.06)', border:'rgba(52,211,153,0.18)', iconBg:'rgba(52,211,153,0.14)', icon:I(P.trendUp,15) },
+      { tone:'warn', text:'Instagram engagement dropped 8%.', detail:'Reel cadence fell below your 4/week target.', action:'Fix cadence', color:'#fbbf24', bg:'rgba(251,191,36,0.06)', border:'rgba(251,191,36,0.18)', iconBg:'rgba(251,191,36,0.14)', icon:I(P.trendDown,15) },
+      { tone:'sug', text:'Shift $4K from Search to Campaign B.', detail:'Projected +0.8x ROI improvement over 14 days.', action:'Apply suggestion', color:'var(--accent1)', bg:'rgba(var(--accent-rgb),0.07)', border:'rgba(var(--accent-rgb),0.2)', iconBg:'rgba(var(--accent-rgb),0.16)', icon:I(P.zap,15) },
+    ];
+
+    // ---------- Activity ----------
+    const activity = [
+      { who:'Maya Chen', av:'MC', avBg:'linear-gradient(135deg,#5b8cff,#22d3ee)', action:'launched', target:'Summer Launch — LinkedIn', time:'12m ago', dotBg:'#34d399', icon:I(P.check,9) },
+      { who:'Copilot', av:'AI', avBg:'linear-gradient(135deg,var(--accent1),var(--accent2))', action:'drafted 6 social posts for', target:'Product Hunt week', time:'40m ago', dotBg:'var(--accent-solid)', icon:I(P.sparkle,9) },
+      { who:'Dev Patel', av:'DP', avBg:'linear-gradient(135deg,#f0518b,#8b5cf6)', action:'requested approval on', target:'Webinar email #2', time:'1h ago', dotBg:'#fbbf24', icon:I(P.bell,9) },
+      { who:'Ana Ruiz', av:'AR', avBg:'linear-gradient(135deg,#fbbf24,#f0518b)', action:'commented on', target:'Q3 Brand Refresh', time:'2h ago', dotBg:'#5b8cff', icon:I(P.comment,9) },
+      { who:'Copilot', av:'AI', avBg:'linear-gradient(135deg,var(--accent1),var(--accent2))', action:'flagged a budget anomaly in', target:'Google Search', time:'3h ago', dotBg:'var(--accent-solid)', icon:I(P.sparkle,9) },
+    ];
+
+    const quickActions = [
+      { id:'camp', label:'Create Campaign', icon:I(P.target,17), go:'copilot' },
+      { id:'content', label:'Generate Content', icon:I(P.sparkle,17), go:'copilot' },
+      { id:'report', label:'Create Report', icon:I(P.reports,17), go:'reports' },
+      { id:'emailseq', label:'Launch Email Sequence', icon:I(P.email,17), go:'email' },
+    ];
+
+    const icons = {
+      logo:this.I(P.logo), search:I(P.search,17), bell:I(P.bell,18), dots:I(P.dots,16),
+      chevronDown:I(P.chevronDown,16), sparkle:I(P.sparkle,15), sparkleSm:I(P.sparkle,13),
+      caretUp:I(P.caretUp,12), arrowRightSm:I(P.arrowRight,13),
+      send:I(P.send,17), history:I(P.history,14), save:I(P.save,15), sparkleLg:I(P.sparkle,26),
+      columns:I(P.columns,15), grid:I(P.grid,15), close:I(P.close,17), plus:I(P.plus,16), check:I(P.check,14),
+    };
+
+    // ---------- Copilot generated campaign ----------
+    const mk=(t,o)=>{ const m={type:t}; m['is'+t.charAt(0).toUpperCase()+t.slice(1)]=true; return Object.assign(m,o); };
+    const sections = [
+      { id:'strategy', label:'Strategy', desc:'Positioning, objective and channel mix', icon:I(P.target,15), blocks:[
+        mk('note',{text:'Positioning \u2014 the AI productivity app that turns scattered work into one calm, automated flow. Lead with time reclaimed, not features.'}),
+        mk('kv',{rows:[
+          {k:'Primary objective', v:'2,500 trial signups in 8 weeks'},
+          {k:'North-star metric', v:'Activated teams (3+ seats)'},
+          {k:'Primary channels', v:'LinkedIn \u00b7 Google Search'},
+          {k:'Secondary channels', v:'Meta \u00b7 YouTube pre-roll'},
+          {k:'Timeline', v:'8-week sprint \u00b7 2 creative waves'},
+        ]}),
+        mk('chips',{items:['Product-led growth','14-day free trial','Founder-led content','Retargeting','Lifecycle email','No credit card']}),
+      ]},
+      { id:'personas', label:'Personas', desc:'Three audience segments to target', icon:I(P.team,15), blocks:[
+        mk('personas',{items:[
+          {name:'Maya', role:'Startup Operator', av:'MA', avBg:'linear-gradient(135deg,#5b8cff,#22d3ee)', pains:['Drowning in disconnected tools','Context-switching kills deep focus'], channels:['LinkedIn','Newsletter']},
+          {name:'Dev', role:'Engineering Lead', av:'DE', avBg:'linear-gradient(135deg,#8b5cf6,#5b8cff)', pains:['Manual status updates','Knowledge scattered across docs'], channels:['Search','YouTube','Reddit']},
+          {name:'Ana', role:'Agency Project Mgr', av:'AN', avBg:'linear-gradient(135deg,#f0518b,#8b5cf6)', pains:['Client reporting overhead','Deadline chaos across clients'], channels:['Instagram','LinkedIn']},
+        ]}),
+      ]},
+      { id:'adcopy', label:'Ad Copy', desc:'Channel-ready ad variations', icon:I(P.campaigns,15), blocks:[
+        mk('copy',{items:[
+          {tag:'LinkedIn \u00b7 Single image', headline:'Your team\u2019s work, finally in one calm place.', body:'Stop switching between nine tabs. Flow turns scattered tasks, docs and updates into one automated workspace. Try free for 14 days \u2014 no credit card.'},
+          {tag:'Meta \u00b7 Carousel', headline:'Less busywork. More deep work.', body:'AI handles the status updates, reminders and handoffs so your team can actually ship. Start your free trial today.'},
+          {tag:'Google Search \u00b7 RSA', headline:'AI Productivity App \u00b7 Save 6 hrs/week', body:'One workspace for tasks, docs and automations. Free 14-day trial. Trusted by 4,000+ teams.'},
+        ]}),
+      ]},
+      { id:'landing', label:'Landing', desc:'Landing page structure and copy', icon:I(P.doc,15), blocks:[
+        mk('copy',{items:[ {tag:'Hero', headline:'Your work, on autopilot.', body:'The AI workspace that plans your day, automates the busywork and keeps your whole team in flow.'} ]}),
+        mk('kv',{rows:[ {k:'Primary CTA', v:'Start free trial'}, {k:'Secondary CTA', v:'Watch 2-min demo'}, {k:'Social proof', v:'Trusted by 4,000+ teams'} ]}),
+        mk('heading',{text:'Page sections'}),
+        mk('list',{items:['Hero with autoplay product video','Three outcome-led feature blocks','Logo wall + customer testimonial','Pricing teaser with trial CTA','FAQ and closing call-to-action']}),
+      ]},
+      { id:'social', label:'Social', desc:'Launch-week social posts', icon:I(P.social,15), blocks:[
+        mk('copy',{items:[
+          {tag:'LinkedIn post', body:'The average team toggles between apps 1,200 times a day \u2014 roughly four hours of context-switching. We built Flow to give those hours back. Here\u2019s how it works.'},
+          {tag:'X / Twitter', body:'Your to-do list shouldn\u2019t need its own to-do list. Meet Flow \u2014 the AI workspace that runs the busywork for you.'},
+        ]}),
+        mk('heading',{text:'Suggested hashtags'}),
+        mk('chips',{items:['#productivity','#AItools','#futureofwork','#startups','#workflow']}),
+      ]},
+      { id:'email', label:'Email', desc:'4-step trial nurture sequence', icon:I(P.email,15), blocks:[
+        mk('emails',{items:[
+          {n:'1', timing:'Day 0 \u00b7 Welcome', subject:'Welcome to Flow, {first_name}', preview:'The 3-minute setup that saves your team six hours a week.'},
+          {n:'2', timing:'Day 2 \u00b7 Activation', subject:'You\u2019re one automation away', preview:'Connect your tools and watch the busywork disappear.'},
+          {n:'3', timing:'Day 5 \u00b7 Social proof', subject:'How Acme ships 2\u00d7 faster with Flow', preview:'A 90-second story from a team just like yours.'},
+          {n:'4', timing:'Day 12 \u00b7 Convert', subject:'Your trial ends in 2 days', preview:'Lock in founder pricing before it expires.'},
+        ]}),
+      ]},
+      { id:'budget', label:'Budget', desc:'Recommended channel allocation', icon:I(P.analytics,15), blocks:[
+        mk('budget',{total:'$48,000', items:[
+          {label:'LinkedIn Ads', amount:'$16,800', color:'#5b8cff', pctw:'35%'},
+          {label:'Google Search', amount:'$12,000', color:'#8b5cf6', pctw:'25%'},
+          {label:'Meta Ads', amount:'$9,600', color:'#f0518b', pctw:'20%'},
+          {label:'YouTube pre-roll', amount:'$4,800', color:'#fbbf24', pctw:'10%'},
+          {label:'Content & creative', amount:'$4,800', color:'#34d399', pctw:'10%'},
+        ]}),
+      ]},
+      { id:'kpi', label:'Forecast', desc:'Projected 90-day outcomes', icon:I(P.trendUp,15), blocks:[
+        mk('metrics',{items:[
+          {label:'Projected reach', value:'1.9M', sub:'over 8 weeks', subColor:'#7a7e88'},
+          {label:'Trial signups', value:'2,640', sub:'+5% vs goal', subColor:'#34d399'},
+          {label:'Cost per lead', value:'$18.20', sub:'\u221212% vs benchmark', subColor:'#34d399'},
+          {label:'Projected ROI', value:'4.3x', sub:'90-day blended', subColor:'#34d399'},
+        ]}),
+        mk('note',{text:'Confidence: medium-high. Forecast assumes 2.4% landing-page conversion and a $32 blended CPC. Copilot recalibrates after week one of live data.'}),
+      ]},
+    ];
+
+    const meta = {
+      dashboard:{ title:'Dashboard', desc:'Your marketing command center' },
+      copilot:{ title:'AI Campaign Copilot', desc:'Generate full campaigns from a prompt' },
+      campaigns:{ title:'Campaign Management', desc:'Plan, run and optimize every campaign' },
+      calendar:{ title:'Content Calendar', desc:'Schedule across every channel' },
+      analytics:{ title:'Analytics Hub', desc:'Cross-channel performance & attribution' },
+      social:{ title:'Social Media Center', desc:'Create, schedule and track social' },
+      seo:{ title:'SEO Workspace', desc:'Keywords, content and rankings' },
+      email:{ title:'Email Marketing', desc:'Build and automate email journeys' },
+      brain:{ title:'Brand Brain', desc:'Your brand voice, learned by AI' },
+      agents:{ title:'AI Agents', desc:'Autonomous marketing teammates' },
+      reports:{ title:'Reports Center', desc:'Automated, shareable reporting' },
+      team:{ title:'Team Collaboration', desc:'Comments, approvals and roles' },
+      settings:{ title:'Settings & Integrations', desc:'Connect your marketing stack' },
+    };
+    const otherDescs = {
+      calendar:'A drag-and-drop content calendar with daily, weekly and monthly views, AI-suggested posts and an approval workflow — coming together next.',
+      analytics:'Unified analytics across Google, Meta, LinkedIn and HubSpot with attribution modeling and AI-detected anomalies.',
+      social:'One workspace for LinkedIn, Instagram, TikTok, X and YouTube — with an AI caption and hashtag generator.',
+      seo:'Keyword research, AI article generation and rank tracking, with content-gap and competitor insights.',
+      email:'A drag-and-drop email builder with automation workflows, segmentation and AI subject-line testing.',
+      brain:'Upload guidelines and past campaigns; AI learns your voice so every output stays on-brand.',
+      agents:'A marketplace of autonomous agents — Campaign, SEO, Social, Email and Analytics — that work while you sleep.',
+      reports:'One click turns this week into an executive summary with charts, exportable to PDF, PPTX or a shareable link.',
+      team:'Comments, mentions, approvals and role-based access for Admins, Managers, Contributors and Viewers.',
+      settings:'Connect Google Analytics, Meta, LinkedIn, Google Ads, HubSpot, Salesforce, Mailchimp and Slack.',
+    };
+
+    const channelMeta = {
+      linkedin:{label:'LinkedIn', color:'#4d8bff'}, email:{label:'Email', color:'#a78bfa'},
+      meta:{label:'Meta', color:'#f0518b'}, search:{label:'Search', color:'#34d399'},
+      youtube:{label:'YouTube', color:'#fb6f6f'}, instagram:{label:'Instagram', color:'#e35aa0'},
+      x:{label:'X', color:'#9aa0ac'}, tiktok:{label:'TikTok', color:'#22d3ee'},
+    };
+    const statusMeta = {
+      planning:{label:'Planning', color:'#9aa0ac'}, active:{label:'Active', color:'#34d399'},
+      testing:{label:'Testing', color:'#fbbf24'}, completed:{label:'Completed', color:'#5b8cff'},
+    };
+    const statusOrder = ['planning','active','testing','completed'];
+    this._data = { nav, kpis, traffic, campPerf, funnel, revenue, insights, activity, quickActions, icons, meta, otherDescs, sections, channelMeta, statusMeta, statusOrder, P, I };
+    return this._data;
+  }
+
+  navStyle(active){
+    const base='display:flex;align-items:center;gap:11px;padding:8px 11px;border-radius:9px;font-size:13.5px;font-weight:500;cursor:pointer;width:100%;border:none;font-family:Geist,sans-serif;transition:background .12s,color .12s;position:relative;';
+    if(active) return base+'background:linear-gradient(90deg,rgba(var(--accent-rgb),0.16),rgba(var(--accent-rgb),0.03));color:#f4f5f7;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),0.22);';
+    return base+'background:transparent;color:#9b9faa;';
+  }
+
+  renderVals(){
+    const d = this.buildData();
+    const screen = this.state.screen;
+    const isMobile = this.state.vw < 880;
+    const setScreen = (id)=> this.setState({ screen:id });
+
+    const nav = d.nav.map(g=>({ label:g.label, items:g.items.map(it=>({
+      name:it.name, icon:it.icon, badge:it.badge, active: it.id===screen,
+      style:this.navStyle(it.id===screen),
+      iconColor: it.id===screen ? 'var(--accent1)' : 'currentColor',
+      onClick:()=>setScreen(it.id),
+    })) }));
+
+    const m = d.meta[screen] || d.meta.dashboard;
+
+    // theme switcher
+    const themesRaw=[{id:'nebula',label:'Nebula',c1:'#8b5cf6',c2:'#5b8cff'},{id:'flux',label:'Flux',c1:'#3b82f6',c2:'#22d3ee'},{id:'ember',label:'Ember',c1:'#a855f7',c2:'#f0518b'}];
+    const themes = themesRaw.map(t=>({ label:t.label, c1:t.c1, c2:t.c2,
+      onClick:()=>{ this.setState({theme:t.id}); this.applyTheme(t.id); },
+      style:'display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;border:1px solid '+(this.state.theme===t.id?'rgba(255,255,255,0.22)':'transparent')+';background:'+(this.state.theme===t.id?'rgba(255,255,255,0.06)':'transparent')+';cursor:pointer;',
+    }));
+
+    // dashboard layout
+    const layoutBase='padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-family:Geist,sans-serif;font-size:12.5px;font-weight:600;transition:all .12s;';
+    const onA=this.state.dashLayout==='overview';
+    const layoutBtnOverview=layoutBase+(onA?'background:rgba(var(--accent-rgb),0.16);color:#f4f5f7;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),0.25);':'background:transparent;color:#8c909a;');
+    const layoutBtnFocus=layoutBase+(!onA?'background:rgba(var(--accent-rgb),0.16);color:#f4f5f7;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),0.25);':'background:transparent;color:#8c909a;');
+
+    let gridCols, areas;
+    if(isMobile){
+      gridCols='1fr';
+      const full='grid-column:1/-1;';
+      areas={ traffic:full, insights:full, campPerf:full, funnel:full, revenue:full, activity:full };
+    } else if(onA){
+      gridCols='repeat(12,1fr)';
+      areas={
+        traffic:'grid-column:1/9;grid-row:1;',
+        insights:'grid-column:9/13;grid-row:1/3;',
+        campPerf:'grid-column:1/5;grid-row:2;',
+        funnel:'grid-column:5/9;grid-row:2;',
+        revenue:'grid-column:1/9;grid-row:3;',
+        activity:'grid-column:9/13;grid-row:3;',
+      };
+    } else {
+      gridCols='repeat(12,1fr)';
+      areas={
+        traffic:'grid-column:1/13;grid-row:1;',
+        campPerf:'grid-column:1/5;grid-row:2;',
+        funnel:'grid-column:5/9;grid-row:2;',
+        revenue:'grid-column:9/13;grid-row:2;',
+        insights:'grid-column:1/8;grid-row:3;',
+        activity:'grid-column:8/13;grid-row:3;',
+      };
+    }
+
+    const insights = d.insights.map(ins=>({ ...ins, onClick:()=>{} }));
+    const quickActions = d.quickActions.map(q=>({ label:q.label, icon:q.icon, onClick:()=>setScreen(q.go) }));
+
+    // mobile nav
+    const mobRaw=[{id:'dashboard',name:'Home',k:'dashboard'},{id:'copilot',name:'Copilot',k:'copilot'},{id:'campaigns',name:'Campaigns',k:'campaigns'},{id:'analytics',name:'Stats',k:'analytics'},{id:'settings',name:'More',k:'settings'}];
+    const mIcon={dashboard:d.icons,};
+    const mobileNav = mobRaw.map(mn=>{
+      const act = mn.id===screen;
+      return { name:mn.name,
+        icon: d.I(d.P[mn.id==='dashboard'?'dashboard':mn.id==='copilot'?'copilot':mn.id==='campaigns'?'campaigns':mn.id==='analytics'?'analytics':'settings'],20),
+        style:'flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;border:none;background:transparent;cursor:pointer;font-family:Geist,sans-serif;color:'+(act?'var(--accent1)':'#6b7079')+';',
+        onClick:()=>setScreen(mn.id) };
+    });
+
+    // ---------- Copilot ----------
+    const co = this.state;
+    const coPhase = co.coPhase;
+    const isSplit = co.coLayout==='split';
+    const segBtn=(active)=> 'padding:5px 13px;border-radius:7px;border:none;cursor:pointer;font-family:Geist,sans-serif;font-size:12px;font-weight:600;transition:all .12s;'+(active?'background:rgba(var(--accent-rgb),0.16);color:#f4f5f7;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),0.25);':'background:transparent;color:#8c909a;');
+    const messages = co.coMessages.map(msg=>{
+      const ai = msg.role==='ai';
+      return { text:msg.text, isAi:ai,
+        wrap:'display:flex;gap:11px;margin-bottom:14px;'+(ai?'':'flex-direction:row-reverse;'),
+        bubble: ai
+          ? 'max-width:88%;padding:12px 15px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);font-size:13px;line-height:1.55;color:#d4d6dd;'
+          : 'max-width:80%;padding:11px 14px;border-radius:14px 14px 4px 14px;background:rgba(var(--accent-rgb),0.16);border:1px solid rgba(var(--accent-rgb),0.28);font-size:13px;line-height:1.5;color:#f4f5f7;',
+      };
+    });
+    const sugRaw=[
+      {t:'Create a marketing campaign for a new AI productivity app.', ic:d.P.target},
+      {t:'Draft a 4-email nurture sequence for free-trial users.', ic:d.P.email},
+      {t:'Plan a LinkedIn content calendar for next month.', ic:d.P.calendar},
+      {t:'Write 3 ad variations for our Series A announcement.', ic:d.P.campaigns},
+    ];
+    const suggestions = sugRaw.map(s=>({ text:s.t, icon:d.I(s.ic,17), onClick:()=>this.generate(s.t) }));
+    const assetTabs = d.sections.map(s=>({ label:s.label,
+      onClick:()=>this.setState({coAsset:s.id}),
+      style:'flex:0 0 auto;padding:6px 13px;border-radius:8px;border:none;cursor:pointer;font-family:Geist,sans-serif;font-size:12.5px;font-weight:550;white-space:nowrap;transition:all .12s;'+(co.coAsset===s.id?'background:rgba(var(--accent-rgb),0.16);color:#f4f5f7;':'background:transparent;color:#8c909a;'),
+    }));
+    const activeSection = d.sections.find(s=>s.id===co.coAsset) || d.sections[0];
+    const coStatusMap = { empty:'Ready when you are', thinking:'Drafting your campaign\u2026', done:'Campaign drafted \u00b7 8 assets' };
+
+    // ---------- Campaigns ----------
+    const cm = d.channelMeta, sm = d.statusMeta;
+    const campaignsList = this.state.campaigns || [];
+    const perfColor = (t)=> t==='good'?'#34d399' : t==='bad'?'#fb6f6f' : '#7a7e88';
+    const fmtK = (n)=> '$'+(n/1000).toFixed(n%1000===0?0:1)+'K';
+    const mapCard = (c)=>({
+      id:c.id, name:c.name, status:c.status,
+      statusLabel:sm[c.status].label, statusColor:sm[c.status].color,
+      channels:c.channels.map(ch=>({ label:cm[ch].label, color:cm[ch].color })),
+      budget:fmtK(c.budget), spentPct:Math.round(c.spent/c.budget*100)+'%',
+      spentLabel: c.spent===0 ? 'Not started' : fmtK(c.spent)+' spent',
+      perf:c.perf, perfColor:perfColor(c.perfTone), progress:c.progress+'%',
+      ownerAv:c.owner.av, ownerBg:'linear-gradient(135deg,'+c.owner.bg+')',
+      onOpen:()=>this.setState({ openCampaign:c.id }),
+      onDragStart:(e)=>{ this.setState({ dragId:c.id }); if(e.dataTransfer){ e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',c.id);}catch(_){} } },
+      onDragEnd:()=>this.setState({ dragId:null }),
+    });
+    const cards = campaignsList.map(mapCard);
+    const dragging = this.state.dragId != null;
+    const columns = d.statusOrder.map(st=>({
+      label:sm[st].label, color:sm[st].color,
+      count: cards.filter(c=>c.status===st).length,
+      items: cards.filter(c=>c.status===st),
+      onDragOver:(e)=>{ e.preventDefault(); if(e.dataTransfer) e.dataTransfer.dropEffect='move'; },
+      onDrop:(e)=>{ e.preventDefault(); const id=this.state.dragId; if(id) this.moveCampaign(id, st); this.setState({ dragId:null }); },
+      style:'flex:0 0 288px;display:flex;flex-direction:column;border-radius:14px;border:1px '+(dragging?'dashed rgba(var(--accent-rgb),0.45)':'solid rgba(255,255,255,0.07)')+';background:rgba(255,255,255,0.014);align-self:stretch;transition:border-color .15s;',
+    }));
+    const oc = campaignsList.find(c=>c.id===this.state.openCampaign);
+    const drawer = oc ? {
+      name:oc.name, statusLabel:sm[oc.status].label, statusColor:sm[oc.status].color,
+      channels:oc.channels.map(ch=>({ label:cm[ch].label, color:cm[ch].color })),
+      goal:oc.goal, audience:oc.audience, assets:oc.assets, notes:oc.notes, kpis:oc.kpis,
+      budget:fmtK(oc.budget), spentPct:Math.round(oc.spent/oc.budget*100)+'%',
+      spentLabel: oc.spent===0 ? 'Not started' : fmtK(oc.spent)+' of '+fmtK(oc.budget),
+      perf:oc.perf, perfColor:perfColor(oc.perfTone),
+    } : { kpis:[], channels:[], assets:[] };
+    const campSegBtn=(active)=> 'display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:7px;border:none;cursor:pointer;font-family:Geist,sans-serif;font-size:12px;font-weight:600;transition:all .12s;'+(active?'background:rgba(var(--accent-rgb),0.16);color:#f4f5f7;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),0.25);':'background:transparent;color:#8c909a;');
+
+    return {
+      nav, themes, kpis:d.kpis, traffic:d.traffic, campPerf:d.campPerf, funnel:d.funnel, revenue:d.revenue,
+      insights, activity:d.activity, quickActions, icons:d.icons,
+      isDesktop: !isMobile, isMobile, mobileNav,
+      isDashboard: screen==='dashboard',
+      isOther: !['dashboard','copilot','campaigns'].includes(screen),
+      isCampaigns: screen==='campaigns',
+      campCount: campaignsList.length, campActive: cards.filter(c=>c.status==='active').length,
+      isBoard: this.state.campView==='board', isGrid: this.state.campView==='grid',
+      viewBoardBtn: campSegBtn(this.state.campView==='board'), viewGridBtn: campSegBtn(this.state.campView==='grid'),
+      onViewBoard:()=>this.setState({campView:'board'}), onViewGrid:()=>this.setState({campView:'grid'}),
+      columns, cards, drawer, drawerOpen: !!oc, onCloseDrawer:()=>this.setState({openCampaign:null}),
+      otherTitle:m.title, otherDesc:(d.otherDescs[screen]||m.desc),
+      otherIcon: d.I((d.P[screen]||d.P.dashboard),28),
+      activeTitle:m.title, activeDesc:m.desc,
+      gridCols, areas, layoutBtnOverview, layoutBtnFocus,
+      onLayoutOverview:()=>this.setState({dashLayout:'overview'}),
+      onLayoutFocus:()=>this.setState({dashLayout:'focus'}),
+      onAskCopilot:()=>setScreen('copilot'),
+      onGoDashboard:()=>setScreen('dashboard'),
+      isCopilot: screen==='copilot',
+      copilotEmpty: coPhase==='empty', copilotThinking: coPhase==='thinking', copilotDone: coPhase==='done',
+      copilotActive: coPhase!=='empty',
+      isSplit, isThread: !isSplit,
+      splitDir: isMobile? 'flex-direction:column;' : 'flex-direction:row;',
+      chatMax: isMobile? 'none' : '600px',
+      messages, suggestions, assetTabs, activeSection, sections:d.sections,
+      copilotStatus: coStatusMap[coPhase],
+      coSplitBtn: segBtn(isSplit), coThreadBtn: segBtn(!isSplit),
+      onCoSplit:()=>this.setState({coLayout:'split'}), onCoThread:()=>this.setState({coLayout:'thread'}),
+      inputValue: co.coInput,
+      onInputChange:(e)=>this.setState({coInput:e.target.value}),
+      onInputKey:(e)=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); this.generate(); } },
+      onSend:()=>this.generate(),
+      onSaveCampaign:()=>this.showToast('Campaign saved to Campaigns \u00b7 Draft created'),
+      toast: co.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>
